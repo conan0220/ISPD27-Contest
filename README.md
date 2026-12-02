@@ -32,6 +32,12 @@ Email: ispd2027contest@gmail.com
 - Registration form: [link](https://forms.gle/SkVWsWBRaas1TkY79)
 - Registration window: October 5–December 5, 2026.
 
+***The team list below was last updated on November 24 at 10:00 AM PT.***
+
+- If you registered before this cutoff and your team is not listed, please contact us.
+- If you registered after this cutoff, please wait for the next update and email notification.
+
+***The next update will be on December 6 (PT). We will also contact each registered team via email to confirm their participation details.***
 
 | TeamID | Team Name | Affiliation |
 |---|---|---|
@@ -60,13 +66,13 @@ Email: ispd2027contest@gmail.com
 | 23 | TyneTiming | Newcastle University, UK |
 | 24 | RockBattle | National Yang Ming Chiao Tung University |
 | 25 | TuT | Institute of Computing Technology, Chinese Academy of Sciences |
-| 26 | ♪(^∇^*) | National Tsing Hua University, The Chinese University of Hong Kong |
+| 26 | ♪(^∇^*) | National Tsing Hua University, The Chinese University of Hong Kong, National Taiwan University of Science and Technology |
 | 27 | 荷风队 | 上海创芯学院 |
 | 28 | Alejandro Pacheco | Independent |
 | 29 | P2C | Technical University of Munich |
 | 30 | int 0x80 | Independent |
 | 31 | SlackSmith | School of Electrical and Electronic Engineering, Yonsei University |
-| 32 | twofanout | University of Texas at Austin |
+| 32 | fourfanout | University of Texas at Austin |
 | 33 | Iron | Shanghia Jiao Tong University |
 | 34 | Rem | University of Southern California(USC) |
 | 35 | Bibibi | University of Wisconsin-Madison |
@@ -95,6 +101,14 @@ Email: ispd2027contest@gmail.com
 | 58 | kskblzdjd | Nanjing University of Posts and Telecommunications |
 | 59 | PiyenParty | National Yang Ming Chiao Tung University / National Chung Cheng University |
 | 60 | GBC | Graduate Institute of Electronics Engineering, National Taiwan University |
+| 61 | SlackOpt | Huazhong University of Science and Technology |
+| 62 | VDALab | National Yang Ming Chiao Tung University |
+| 63 | Jieling | Yuan ze university |
+| 64 | P | Yuan Ze University |
+| 65 | HBD22 | Yuan Ze University |
+| 66 | Jojo | Yuan Ze University |
+| 67 | Alpha | Southeast University |
+| 68 | vmv |East China Normal University|
 
 
 ## Prizes
