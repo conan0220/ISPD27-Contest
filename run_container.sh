@@ -2,7 +2,7 @@
 set -euo pipefail
 
 container_name=ispd2027
-image=udxs/ispd27:v1
+image=udxs/ispd27:v2
 repo_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 container_dir=/workspace/ISPD27-Contest
 
