@@ -1,0 +1,327 @@
+{
+  "score": 0.8358801671060726,
+  "higher_is_better": true,
+  "status": "provisional",
+  "components": {
+    "ppa": 0.7403495502673255,
+    "hold_penalty": 0.0,
+    "erc_penalty": -0.0333333178806457,
+    "runtime_penalty": -0.06256294851588032,
+    "displacement_penalty": 0.0003656495577789823,
+    "overflow_penalty": 0.0
+  },
+  "scenarios": {
+    "BC": {
+      "mode": "functional",
+      "weight": 0.3333333333333333,
+      "hold_weight": 0.3333333333333333,
+      "weighted_terms": {
+        "hold_tns": 0.0,
+        "hold_wns": 0.0,
+        "setup_tns": 0.3314358278900088,
+        "setup_wns": 0.3901485888264964,
+        "dynamic_power": -0.002612655800575262,
+        "leakage_power": -0.011003420752565562,
+        "slew": 0.0,
+        "cap": 0.0,
+        "fanout": 0.0
+      }
+    },
+    "TC": {
+      "mode": "functional",
+      "weight": 0.3333333333333333,
+      "hold_weight": 0.3333333333333333,
+      "weighted_terms": {
+        "hold_tns": 0.0,
+        "hold_wns": 0.0,
+        "setup_tns": 0.3576532388626451,
+        "setup_wns": 0.43282858683580205,
+        "dynamic_power": -0.002406586447118437,
+        "leakage_power": -0.011111111111111112,
+        "slew": 0.0,
+        "cap": 0.0,
+        "fanout": 0.0
+      }
+    },
+    "WC": {
+      "mode": "functional",
+      "weight": 0.3333333333333333,
+      "hold_weight": 0.3333333333333333,
+      "weighted_terms": {
+        "hold_tns": 0.0,
+        "hold_wns": 0.0,
+        "setup_tns": 0.346772743029993,
+        "setup_wns": 0.4042661588347114,
+        "dynamic_power": -0.003466872110939911,
+        "leakage_power": -0.011455847255369937,
+        "slew": -0.09999995364193712,
+        "cap": 0.0,
+        "fanout": 0.0
+      }
+    }
+  },
+  "config": {
+    "status": "provisional",
+    "weights": {
+      "setup_tns": 1.0,
+      "setup_wns": 1.0,
+      "dynamic_power": 0.05,
+      "leakage_power": 0.05,
+      "hold_tns": 1.0,
+      "hold_wns": 1.0,
+      "slew": 0.1,
+      "cap": 0.1,
+      "fanout": 0.1,
+      "tool_runtime": 0.05,
+      "flow_runtime": 0.05,
+      "displacement": 0.05,
+      "max_overflow": 1.0,
+      "total_overflow": 1.0
+    },
+    "scenarios": {
+      "BC": {
+        "mode": "functional",
+        "weight": 0.3333333333333333,
+        "hold_weight": 0.3333333333333333,
+        "hold_tns_tolerance_ns": 1.0,
+        "hold_wns_tolerance_ns": 0.01
+      },
+      "TC": {
+        "mode": "functional",
+        "weight": 0.3333333333333333,
+        "hold_weight": 0.3333333333333333,
+        "hold_tns_tolerance_ns": 1.0,
+        "hold_wns_tolerance_ns": 0.01
+      },
+      "WC": {
+        "mode": "functional",
+        "weight": 0.3333333333333333,
+        "hold_weight": 0.3333333333333333,
+        "hold_tns_tolerance_ns": 1.0,
+        "hold_wns_tolerance_ns": 0.01
+      }
+    },
+    "scan_scenarios": {
+      "BC": {
+        "mode": "functional",
+        "weight": 0.3333333333333333,
+        "hold_weight": 0.16666666666666666,
+        "hold_tns_tolerance_ns": 1.0,
+        "hold_wns_tolerance_ns": 0.01
+      },
+      "TC": {
+        "mode": "functional",
+        "weight": 0.3333333333333333,
+        "hold_weight": 0.16666666666666666,
+        "hold_tns_tolerance_ns": 1.0,
+        "hold_wns_tolerance_ns": 0.01
+      },
+      "WC": {
+        "mode": "functional",
+        "weight": 0.3333333333333333,
+        "hold_weight": 0.16666666666666666,
+        "hold_tns_tolerance_ns": 1.0,
+        "hold_wns_tolerance_ns": 0.01
+      },
+      "BC_test": {
+        "mode": "scan test",
+        "weight": 0.0,
+        "hold_weight": 0.16666666666666666,
+        "hold_tns_tolerance_ns": 1.0,
+        "hold_wns_tolerance_ns": 0.01
+      },
+      "TC_test": {
+        "mode": "scan test",
+        "weight": 0.0,
+        "hold_weight": 0.16666666666666666,
+        "hold_tns_tolerance_ns": 1.0,
+        "hold_wns_tolerance_ns": 0.01
+      },
+      "WC_test": {
+        "mode": "scan test",
+        "weight": 0.0,
+        "hold_weight": 0.16666666666666666,
+        "hold_tns_tolerance_ns": 1.0,
+        "hold_wns_tolerance_ns": 0.01
+      }
+    },
+    "epsilon": {
+      "time_ns": 1e-06,
+      "slew_ps": 0.001,
+      "cap_ff": 1e-06,
+      "fanout": 1e-06,
+      "displacement_um": 1e-06,
+      "overflow": 1e-06
+    },
+    "overflow_thresholds": {
+      "max": 0.0,
+      "total": 0.0
+    }
+  },
+  "runtimes": {
+    "tool_s": 57.71597919985652,
+    "flow_s": 157.58128582127392,
+    "reference_tool_s": 139.465,
+    "reference_flow_s": 470.5287286732346
+  },
+  "eligibility": "design_and_runtime_checks_passed",
+  "note": "Numerical Section 3.3.1 score only; mandatory legality checks and ranking remain separate.",
+  "design": "jpeg",
+  "configuration": "jpeg_p55_h35",
+  "inputs": {
+    "baseline": {
+      "path": "/tmp/ispd27.C64hqESg/repo/evaluator/reference_results/jpeg/baseline.csv",
+      "sha256": "1d57c012617b8fd0e5fb446abe56cadb702d85038beb6502ab4250d5d4d09943"
+    },
+    "candidate": {
+      "path": "/tmp/ispd27.C64hqESg/runs/jpeg/evaluation/summary.csv",
+      "sha256": "34db099f5fdaafa2f3f13b47db527cf9604ae936f6f6b395d484bcd0482ecc1a"
+    },
+    "reference": {
+      "path": "/tmp/ispd27.C64hqESg/repo/evaluator/reference_results/jpeg/resizer.csv",
+      "sha256": "9d801ef82284bedb85da5d460950f4aae03c86fb01a2b9aa495aa3626b406d82"
+    },
+    "config": {
+      "path": "/tmp/ispd27.C64hqESg/repo/evaluator/config/scoring_config.json",
+      "sha256": "c445b1d13acd3f0140c1652686e8f99b30c1da0ffd06a7ab29963a11e4ca4d41"
+    },
+    "runtimes": {
+      "path": "/tmp/ispd27.C64hqESg/runs/jpeg/evaluation/runtimes.json",
+      "sha256": "773bc095b27c9ea9939360fffa35974d87f9418bf55c272822f69cf428e75b6c"
+    }
+  },
+  "raw_metrics": {
+    "baseline": {
+      "BC": {
+        "setup_wns_ns": -0.3447958599089357,
+        "setup_tns_ns": -192.26833180229528,
+        "hold_wns_ns": -0.010215189845969565,
+        "hold_tns_ns": -5.162402082015125,
+        "dynamic_power_w": 0.2086,
+        "leakage_power_w": 8.77e-05,
+        "slew_violation_sum_ps": 0.0,
+        "cap_violation_sum_ff": 0.0,
+        "fanout_violation_sum": 0.0,
+        "average_displacement_um": 0.0,
+        "max_global_routing_overflow": 0.0,
+        "global_routing_overflow": 0.0
+      },
+      "TC": {
+        "setup_wns_ns": -0.4837324449236136,
+        "setup_tns_ns": -268.3770230115407,
+        "hold_wns_ns": -0.004635625235542923,
+        "hold_tns_ns": -0.08383277439097112,
+        "dynamic_power_w": 0.15789999999999998,
+        "leakage_power_w": 0.000135,
+        "slew_violation_sum_ps": 0.0,
+        "cap_violation_sum_ff": 0.0,
+        "fanout_violation_sum": 0.0,
+        "average_displacement_um": 0.0,
+        "max_global_routing_overflow": 0.0,
+        "global_routing_overflow": 0.0
+      },
+      "WC": {
+        "setup_wns_ns": -0.7464043857279095,
+        "setup_tns_ns": -442.6840707264111,
+        "hold_wns_ns": 0.0,
+        "hold_tns_ns": 0.0,
+        "dynamic_power_w": 0.1298,
+        "leakage_power_w": 0.000838,
+        "slew_violation_sum_ps": 2157.121057985,
+        "cap_violation_sum_ff": 0.0,
+        "fanout_violation_sum": 0.0,
+        "average_displacement_um": 0.0,
+        "max_global_routing_overflow": 0.0,
+        "global_routing_overflow": 0.0
+      }
+    },
+    "candidate": {
+      "BC": {
+        "setup_wns_ns": -0.2102746318808349,
+        "setup_tns_ns": -128.54371840580646,
+        "hold_wns_ns": -0.00363356568508784,
+        "hold_tns_ns": -0.013023568386919666,
+        "dynamic_power_w": 0.2195,
+        "leakage_power_w": 0.000107,
+        "slew_violation_sum_ps": 0.0,
+        "cap_violation_sum_ff": 0.0,
+        "fanout_violation_sum": 0.0,
+        "average_displacement_um": 0.006253798767967154,
+        "max_global_routing_overflow": 0.0,
+        "global_routing_overflow": 0.0
+      },
+      "TC": {
+        "setup_wns_ns": -0.2743596472092853,
+        "setup_tns_ns": -172.39111185280177,
+        "hold_wns_ns": 0.0,
+        "hold_tns_ns": 0.0,
+        "dynamic_power_w": 0.1655,
+        "leakage_power_w": 0.000165,
+        "slew_violation_sum_ps": 0.0,
+        "cap_violation_sum_ff": 0.0,
+        "fanout_violation_sum": 0.0,
+        "average_displacement_um": 0.006253798767967154,
+        "max_global_routing_overflow": 0.0,
+        "global_routing_overflow": 0.0
+      },
+      "WC": {
+        "setup_wns_ns": -0.44465875603846405,
+        "setup_tns_ns": -289.17330157170284,
+        "hold_wns_ns": 0.0,
+        "hold_tns_ns": 0.0,
+        "dynamic_power_w": 0.1388,
+        "leakage_power_w": 0.00103,
+        "slew_violation_sum_ps": 0.0,
+        "cap_violation_sum_ff": 0.0,
+        "fanout_violation_sum": 0.0,
+        "average_displacement_um": 0.006253798767967154,
+        "max_global_routing_overflow": 0.0,
+        "global_routing_overflow": 0.0
+      }
+    },
+    "reference": {
+      "BC": {
+        "setup_wns_ns": -0.2102746318808349,
+        "setup_tns_ns": -128.55382232354935,
+        "hold_wns_ns": -0.003633579562875703,
+        "hold_tns_ns": -0.024019494822500924,
+        "dynamic_power_w": 0.2195,
+        "leakage_power_w": 0.000107,
+        "slew_violation_sum_ps": 0.0,
+        "cap_violation_sum_ff": 0.0,
+        "fanout_violation_sum": 0.0,
+        "average_displacement_um": 0.006208389557054863,
+        "max_global_routing_overflow": 0.0,
+        "global_routing_overflow": 0.0
+      },
+      "TC": {
+        "setup_wns_ns": -0.2743596472092853,
+        "setup_tns_ns": -172.4076959203207,
+        "hold_wns_ns": 0.0,
+        "hold_tns_ns": 0.0,
+        "dynamic_power_w": 0.1655,
+        "leakage_power_w": 0.000165,
+        "slew_violation_sum_ps": 0.0,
+        "cap_violation_sum_ff": 0.0,
+        "fanout_violation_sum": 0.0,
+        "average_displacement_um": 0.006208389557054863,
+        "max_global_routing_overflow": 0.0,
+        "global_routing_overflow": 0.0
+      },
+      "WC": {
+        "setup_wns_ns": -0.44502091079054384,
+        "setup_tns_ns": -289.1885356080184,
+        "hold_wns_ns": 0.0,
+        "hold_tns_ns": 0.0,
+        "dynamic_power_w": 0.1388,
+        "leakage_power_w": 0.00103,
+        "slew_violation_sum_ps": 0.0,
+        "cap_violation_sum_ff": 0.0,
+        "fanout_violation_sum": 0.0,
+        "average_displacement_um": 0.006208389557054863,
+        "max_global_routing_overflow": 0.0,
+        "global_routing_overflow": 0.0
+      }
+    }
+  }
+}
