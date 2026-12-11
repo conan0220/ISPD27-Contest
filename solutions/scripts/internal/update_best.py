@@ -64,9 +64,20 @@ def update(solutions=SOLUTIONS):
     # Keep the lock file so concurrent updaters always lock the same inode.
     with (best / ".lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        for path in (pointer, solution_link):
-            if path.exists() and not path.is_symlink():
-                raise ValueError(f"Unexpected non-symlink: {path}")
+        if pointer.exists() and not pointer.is_symlink():
+            raise ValueError(f"Unexpected non-symlink: {pointer}")
+        # Migrate the old alias without touching the directory it pointed at.
+        if solution_link.is_symlink():
+            if os.readlink(solution_link) != "run/../..":
+                raise ValueError(f"Unexpected symlink: {solution_link}")
+            solution_link.unlink()
+        solution_link.mkdir(exist_ok=True)
+        for name in PARTICIPANTS:
+            path = solution_link / name
+            if os.path.lexists(path) and (
+                not path.is_symlink() or os.readlink(path) != f"../../{name}"
+            ):
+                raise ValueError(f"Unexpected entry: {path}")
         incumbent = os.readlink(pointer) if pointer.is_symlink() else None
         candidates = []
         for name in PARTICIPANTS:
@@ -79,15 +90,22 @@ def update(solutions=SOLUTIONS):
                 if value is not None:
                     candidates.append((value, f"../{name}/runs/{run.name}"))
         if not candidates:
-            for link in (pointer, solution_link):
+            if pointer.is_symlink():
+                pointer.unlink()
+            for name in PARTICIPANTS:
+                link = solution_link / name
                 if link.is_symlink():
                     link.unlink()
             return None
         # Exact ties retain the current winner; otherwise use path order.
         score, target = min(candidates, key=lambda x: (-x[0], x[1] != incumbent, x[1]))
-        # Derive solution from the run link, so only one pointer changes.
-        set_link(solution_link, "run/../..")
+        winner = Path(target).parts[1]
+        set_link(solution_link / winner, f"../../{winner}")
         set_link(pointer, target)
+        for name in PARTICIPANTS:
+            stale = solution_link / name
+            if name != winner and stale.is_symlink():
+                stale.unlink()
         return score, target
 
 

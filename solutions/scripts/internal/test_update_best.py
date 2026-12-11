@@ -36,8 +36,22 @@ class BestTests(unittest.TestCase):
         winner = self.experiment("complete", 1)
         update(self.root)
         self.assertEqual((self.root / "best/run").resolve(), winner)
-        self.assertEqual((self.root / "best/solution").resolve(), winner.parent.parent)
+        named_links = self.root / "best/solution"
+        self.assertFalse(named_links.is_symlink())
+        self.assertEqual([p.name for p in named_links.iterdir()], ["resizer_hold_uncapped"])
+        self.assertEqual((named_links / "resizer_hold_uncapped").resolve(), winner.parent.parent)
         self.assertTrue((self.root / "best/run/report.md").is_file())
+
+    def test_migrates_existing_alias_and_keeps_runs(self):
+        best = self.root / "best"
+        best.mkdir()
+        (best / "solution").symlink_to("run/../..")
+        (best / "run").symlink_to(f"../official_resizer/runs/{self.reference.name}")
+        update(self.root)
+        named = best / "solution/official_resizer"
+        self.assertTrue(named.is_symlink())
+        self.assertEqual(named.resolve(), self.reference.parent.parent)
+        self.assertTrue((best / "run/report.md").is_file())
 
     def test_tie_keeps_incumbent(self):
         winner = self.experiment("z", 1)
