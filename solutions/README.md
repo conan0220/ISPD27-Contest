@@ -27,12 +27,29 @@ solutions/scripts/eval_solution.sh -s my_solution -c aes --no-keep-out-dir
 - `-c <case> ...`：選填，只跑列出的案例。可用名稱：`aes`、`aes/scan`、`jpeg`、`jpeg/scan`、`nyuzi`、`coralnpu`。
 - `--no-keep-out-dir`：選填。不保留各案例的完整輸出；分數與報表仍會保留。
 
+### 從既有結果接續優化
+
+```bash
+# 只接續 A 的 JPEG-scan
+solutions/scripts/eval_solution.sh -s B -c jpeg/scan \
+  --from-solution A --from-run 20261211T162935
+
+# 接續 A 這一次跑分的所有案例，不是預設跑六案
+solutions/scripts/eval_solution.sh -s B --from-solution A --from-run 20261211T162935
+```
+
+- `--from-solution` 和 `--from-run` 必須一起給；`--from-run` 只填時間戳。若用 `-c`，一次選來源 run 中的一案。
+- 只執行 B，從 A 已保留且通過驗證的 DEF／Verilog 開始。缺少輸出或檔案驗證不符會報錯，不會改用官方初始電路。
+- B 的輸出仍使用官方情境評測，等價性仍對官方原始設計驗證。報表比較 B、A 和官方參考，分列舊 solver 時間、新增優化時間、累計工具時間、本次評測耗時。
+- 結果放在 B 的 `runs/<時間戳>/`，附案例與來源資訊。接續跑分是內部實驗，不產正式總分、不更新 `best`。預設保留下次接續所需的 out_dir。
+
 ## 3. 查看結果
 
 每次跑分會建立 `solutions/<solution_name>/runs/<時間戳>/`。時間戳用台灣時間，精確到秒，例如 `20261210T232430`。
 
+- `run.json`：記錄這次執行的案例和接續來源（如有）。
 - `report.md`：先看這份報表。只跑部分案例時，顯示的是小計，不是六案總分。
-- `data/<case>_score.json`：各案例的分數明細。
+- `data/<case>_score.json`：一般評測的分數明細；接續模式另存 `data/<case>_continuation.json` 的時間和來源紀錄。
 - `data/<case>_summary.csv`：評測器輸出的原始 metrics。
 - `<case>/`：預設保留各案例的完整輸出，例如 `aes/`、`aes_scan/`。加上 `--no-keep-out-dir` 可略過。
 
