@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
-usage() { printf 'Usage: %s -s <solution_name> [-c <case> [<case> ...]] [--keep-out-dir]\n' "${0##*/}"; }
+usage() { printf 'Usage: %s -s <solution_name> [-c <case> [<case> ...]] [--no-keep-out-dir]\n' "${0##*/}"; }
 die() { printf 'Error: %s\n' "$*" >&2; exit 2; }
 solution=
-keep=0
+keep=1
 all_cases=(aes aes/scan jpeg jpeg/scan nyuzi coralnpu)
 cases=()
 while (($#)); do
@@ -25,7 +25,8 @@ while (($#)); do
             done
             ((${#cases[@]})) || die 'Specify at least one case after -c.'
             ;;
-        --keep-out-dir) keep=1; shift ;;
+        --no-keep-out-dir) keep=0; shift ;;
+        --keep-out-dir) keep=1; shift ;; # Backward compatibility
         -h|--help) usage; exit 0 ;;
         *) die "Unknown argument: $1" ;;
     esac

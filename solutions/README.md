@@ -19,13 +19,13 @@ solutions/scripts/eval_solution.sh -s my_solution
 # 只跑指定案例
 solutions/scripts/eval_solution.sh -s my_solution -c aes aes/scan jpeg
 
-# 只跑 AES，並保留完整評測輸出
-solutions/scripts/eval_solution.sh -s my_solution -c aes --keep-out-dir
+# 只跑 AES，不保留完整評測輸出
+solutions/scripts/eval_solution.sh -s my_solution -c aes --no-keep-out-dir
 ```
 
 - `-s <solution_name>`：必填，填 `solutions/` 下的 solution 資料夾名稱。
 - `-c <case> ...`：選填，只跑列出的案例。可用名稱：`aes`、`aes/scan`、`jpeg`、`jpeg/scan`、`nyuzi`、`coralnpu`。
-- `--keep-out-dir`：選填，保留每個案例的完整評測輸出。
+- `--no-keep-out-dir`：選填。不保留各案例的完整輸出；分數與報表仍會保留。
 
 ## 3. 查看結果
 
@@ -34,7 +34,7 @@ solutions/scripts/eval_solution.sh -s my_solution -c aes --keep-out-dir
 - `report.md`：先看這份報表。只跑部分案例時，顯示的是小計，不是六案總分。
 - `data/<case>_score.json`：各案例的分數明細。
 - `data/<case>_summary.csv`：評測器輸出的原始 metrics。
-- `<case>/`：只有帶 `--keep-out-dir` 才會保留，例如 `aes/`、`aes_scan/`。
+- `<case>/`：預設保留各案例的完整輸出，例如 `aes/`、`aes_scan/`。加上 `--no-keep-out-dir` 可略過。
 
 有案例失敗時，終端會顯示錯誤，報表仍會列出已取得的分數。
 
