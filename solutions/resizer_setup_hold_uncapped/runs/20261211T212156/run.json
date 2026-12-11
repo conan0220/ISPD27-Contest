@@ -1,0 +1,14 @@
+{
+  "mode": "standalone",
+  "solution": "resizer_setup_hold_uncapped",
+  "run": "20261211T212156",
+  "cases": [
+    "aes",
+    "aes/scan",
+    "jpeg",
+    "jpeg/scan",
+    "nyuzi",
+    "coralnpu"
+  ],
+  "source": null
+}
