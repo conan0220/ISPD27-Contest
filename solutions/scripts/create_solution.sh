@@ -33,8 +33,23 @@ mkdir -p -- "$output_dir"
 cp -- "$input_dir/input.def" "${OUTPUT_DEF:-$output_dir/$name.def}"
 cp -- "$input_dir/input.v" "${OUTPUT_VERILOG:-$output_dir/$name.v}"
 SOLVER_STARTER_EOF
+cat > "$stage/$solver/solution.md" <<'SOLUTION_DOC_EOF'
+# Solution 概覽
+
+## 問題描述
+
+<!-- 說明遇到的瓶頸，以及這個方案要解決什麼問題。 -->
+
+## 背景知識補充
+
+<!-- 補上讀懂演算法所需的名詞或概念。 -->
+
+## High-level 演算法流程圖
+
+<!-- 畫出主要步驟，讓方塊連到下方對應說明。 -->
+SOLUTION_DOC_EOF
 chmod +x -- "$stage/$solver/run.sh"
 # Do not replace a destination created by a concurrent invocation.
 mv -nT -- "$stage/$solver" "$dest"
 [[ ! -e "$stage/$solver" ]] || die "Already exists: $dest"
-printf 'Created: %s\nEdit: %s/run.sh\n' "$dest" "$dest"
+printf 'Created: %s\nEdit: %s/run.sh\nDocument: %s/solution.md\n' "$dest" "$dest" "$dest"
