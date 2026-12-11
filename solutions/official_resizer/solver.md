@@ -16,25 +16,19 @@
 | :---: |
 | 輸入：官方 post-CTS 設計 |
 | ↓ |
-| [① 保護 clock tree，修復設計與時序](#step-repair) |
+| [① 保護 clock tree，修復設計與時序](#-保護-clock-tree修復設計與時序) |
 | ↓ |
-| [② 合法化並取得 MCMM 指標](#step-evaluate) |
+| [② 合法化並取得 MCMM 指標](#-合法化並取得-mcmm-指標) |
 | ↓ |
-| [③ 用官方結果產生對照報表](#step-report) |
-
-<a name="step-repair"></a>
+| [③ 用官方結果產生對照報表](#-用官方結果產生對照報表) |
 
 ### ① 保護 clock tree，修復設計與時序
 
 在保護 clock tree 的前提下，先估算 placement 寄生並修復電氣規則。再由 Resizer 按參考流程修 setup、hold，輸出調整過的設計。
 
-<a name="step-evaluate"></a>
-
 ### ② 合法化並取得 MCMM 指標
 
 官方流程將放置合法化，再做 global routing 和寄生估算，檢查合法性並取得 MCMM 指標。結果保存在官方 `resizer.csv`，執行時間來自官方 `runtimes.json`。
-
-<a name="step-report"></a>
 
 ### ③ 用官方結果產生對照報表
 

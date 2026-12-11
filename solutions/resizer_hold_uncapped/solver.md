@@ -15,41 +15,31 @@
 | :---: |
 | 輸入：post-CTS 設計、時序約束與 cell library |
 | ↓ |
-| [① 保護 clock tree，先修電氣規則](#step-prepare) |
+| [① 保護 clock tree，先修電氣規則](#-保護-clock-tree先修電氣規則) |
 | ↓ |
-| [② 用原本的策略修 setup](#step-setup) |
+| [② 用原本的策略修 setup](#-用原本的策略修-setup) |
 | ↓ |
-| [③ 放寬迭代門檻，多輪修 hold](#step-hold) |
+| [③ 放寬迭代門檻，多輪修 hold](#-放寬迭代門檻多輪修-hold) |
 | ↓ |
-| [④ 合法化並輸出 DEF／Verilog](#step-output) |
+| [④ 合法化並輸出 DEF／Verilog](#-合法化並輸出-defverilog) |
 | ↓ |
-| [⑤ 交由官方 evaluator 重新評測](#step-evaluate) |
-
-<a name="step-prepare"></a>
+| [⑤ 交由官方 evaluator 重新評測](#-交由官方-evaluator-重新評測) |
 
 ### ① 保護 clock tree，先修電氣規則
 
 載入設計與時序資料，保護 clock tree 並記錄原狀。用 placement 估算線路寄生，再用 `repair_design` 處理電氣規則違規，讓 setup 階段從修過的設計開始。
 
-<a name="step-setup"></a>
-
 ### ② 用原本的策略修 setup
 
 更新寄生估算後，沿用對照組的 setup 策略與 500 次迭代上限。Resizer 可試換 Vt、調整 cell 或加 buffer；修過的設計接著交給 hold 階段。
-
-<a name="step-hold"></a>
 
 ### ③ 放寬迭代門檻，多輪修 hold
 
 Resizer 針對剩餘的 hold 違規嘗試插入 buffer，延後太早到達的資料，同時保留原有的 setup 保護。如果還有可修的違規，可以進入下一輪；提高迭代門檻並不取消 buffer 等限制。
 
-<a name="step-output"></a>
-
 ### ④ 合法化並輸出 DEF／Verilog
 
 合法化放置並檢查結果，再比對 clock tree 與 clock sink 的位置是否改變。若時鐘快照不符就報錯；通過才輸出 DEF 與 Verilog。
-
-<a name="step-evaluate"></a>
 
 ### ⑤ 交由官方 evaluator 重新評測
 

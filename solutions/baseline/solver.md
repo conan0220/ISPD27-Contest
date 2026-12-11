@@ -15,25 +15,19 @@
 | :---: |
 | 輸入：官方 post-CTS DEF／Verilog |
 | ↓ |
-| [① 保持原始設計](#step-keep-design) |
+| [① 保持原始設計](#-保持原始設計) |
 | ↓ |
-| [② 取得官方評測指標](#step-reference-metrics) |
+| [② 取得官方評測指標](#-取得官方評測指標) |
 | ↓ |
-| [③ 產生六案對照報表](#step-report) |
-
-<a name="step-keep-design"></a>
+| [③ 產生六案對照報表](#-產生六案對照報表) |
 
 ### ① 保持原始設計
 
 不調整 buffer、cell 或連線。原始設計直接用來取得評測指標，避免把任何最佳化效果算進基準。
 
-<a name="step-reference-metrics"></a>
-
 ### ② 取得官方評測指標
 
 主辦方對原始設計做 global routing、估算線路寄生，再取得 MCMM 時序、功耗及電氣規則數據。此目錄保存官方 `baseline.csv` 的結果；本地 `run.sh` 不會重跑。
-
-<a name="step-report"></a>
 
 ### ③ 產生六案對照報表
 
