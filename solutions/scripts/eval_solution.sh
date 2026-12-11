@@ -64,6 +64,10 @@ report_rc=0
 report="$result/report.md"
 bash "$here/internal/generate_score_report.sh" "$result" --output "$report" -c "${cases[@]}" || report_rc=$?
 printf 'Report: %s\n' "$report"
+# The updater excludes partial runs and considers all complete reference/experiment runs.
+if ! python3 "$here/internal/update_best.py"; then
+    printf 'Warning: best could not be refreshed; run results were retained.\n' >&2
+fi
 if (( docker_rc != 0 || report_rc != 0 )); then
     printf 'Run incomplete or failed (container=%d, report=%d); see terminal output.\n' "$docker_rc" "$report_rc" >&2
     exit 1

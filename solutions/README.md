@@ -37,3 +37,10 @@ solutions/scripts/eval_solution.sh -s my_solution -c aes --keep-out-dir
 - `<case>/`：只有帶 `--keep-out-dir` 才會保留，例如 `aes/`、`aes_scan/`。
 
 有案例失敗時，終端會顯示錯誤，報表仍會列出已取得的分數。
+
+## 4. 查看最高分
+
+- [best/run/report.md](best/run/report.md)：目前分數最高的那一次跑分。
+- [best/solution](best/solution)：該次跑分所屬的 solution。
+
+每次評測結束都會更新比較。現階段只比較 `baseline`、`official_resizer` 和 `resizer_hold_uncapped`；同一次跑分須有全部六案的有效分數才計入，六案各權重 1。同分保留現任。這是本地比較，不代表可提交競賽。兩份官方參考成績不必重跑。

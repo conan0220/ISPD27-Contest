@@ -5,8 +5,8 @@ die() { printf 'Error: %s\n' "$*" >&2; exit 2; }
 if [[ $# == 1 && ( "$1" == -h || "$1" == --help ) ]]; then usage; exit 0; fi
 if [[ $# != 2 || "$1" != -s ]]; then usage >&2; exit 2; fi
 solver=$2
-[[ "$solver" =~ ^[A-Za-z0-9][A-Za-z0-9_.-]*$ && "$solver" != solution_template ]] ||
-    die 'Use a folder name such as my_solution (solution_template is reserved).'
+[[ "$solver" =~ ^[A-Za-z0-9][A-Za-z0-9_.-]*$ && "$solver" != solution_template && "$solver" != best ]] ||
+    die 'Use a folder name such as my_solution (solution_template and best are reserved).'
 
 root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)
 dest="$root/$solver"

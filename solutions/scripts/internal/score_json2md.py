@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Render provisional evaluator results without changing their scoring rules."""
 import argparse
+import hashlib
 import html
 import json
 import math
@@ -109,8 +110,9 @@ def table(lines, columns, rows):
     lines.append("")
 
 
-def unpack(data):
-    if data["eligibility"] != ELIGIBLE or data["higher_is_better"] is not True:
+def unpack(data, allow_reference=False):
+    expected = "unverified_dummy" if allow_reference else ELIGIBLE
+    if data["eligibility"] != expected or data["higher_is_better"] is not True:
         raise ValueError("Not an eligible evaluator score")
     score = num(data["score"])
     metrics = data["config"]["weights"]
@@ -170,7 +172,20 @@ def selected_cases(result, requested):
     return cases
 
 
-def render(result, output=None, requested=None):
+def verify_reference(data, case, reference_kind):
+    source = REFERENCES / case.replace("_scan", "/scan")
+    candidate = "baseline.csv" if reference_kind == "baseline" else "resizer.csv"
+    for role, filename in (("baseline", "baseline.csv"), ("reference", "resizer.csv"), ("candidate", candidate)):
+        if data["inputs"][role]["sha256"] != hashlib.sha256((source / filename).read_bytes()).hexdigest():
+            raise ValueError(f"{role} does not match the official reference CSV")
+    runtimes = json.loads((source / "runtimes.json").read_text(encoding="utf-8"))
+    for key in ("tool_s", "flow_s"):
+        ref = runtimes["reference_" + key]
+        if data["runtimes"][key] != ref or data["runtimes"]["reference_" + key] != ref:
+            raise ValueError("Reference score must use the official Resizer runtime as the neutral value")
+
+
+def render(result, output=None, requested=None, reference_kind=None):
     directory = score_directory(result)
     cases, errors, raw_data = {}, {}, {}
     selected = selected_cases(result, requested)
@@ -178,7 +193,9 @@ def render(result, output=None, requested=None):
         path = directory / f"{case}_score.json"
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
-            cases[case] = unpack(data)
+            if reference_kind:
+                verify_reference(data, case, reference_kind)
+            cases[case] = unpack(data, allow_reference=reference_kind is not None)
             raw_data[case] = data
         except (OSError, ValueError, TypeError, KeyError, AttributeError) as err:
             errors[case] = str(err) if path.exists() else "No eligible score"
@@ -274,7 +291,10 @@ def render(result, output=None, requested=None):
         scenario_deductions = {(scene, key) for scene, (_, metrics) in detail.items()
                                for key, (_, _, _, points, active) in metrics.items()
                                if active and points < 0}
-        raw_rows, has_snapshot = comparison_rows(raw_data[case], result, case, REFERENCES,
+        shown_data = raw_data[case]
+        if reference_kind == "baseline":
+            shown_data = {**shown_data, "runtimes": {}}
+        raw_rows, has_snapshot = comparison_rows(shown_data, result, case, REFERENCES,
                                                  scenario_deductions)
         if not has_snapshot:
             lines.extend(["這次跑分未保留可核對的原始 metrics；下表只列分數檔內已保存的 Runtime。", ""])
@@ -290,10 +310,17 @@ def render(result, output=None, requested=None):
                 formatted.append(escaped)
             table(lines, ("Scenario", "Metric", "基準來源", "實際值", "比較值", "差值", "改善率", "Hold 門檻餘裕"),
                   formatted)
+    if reference_kind:
+        title = "Baseline" if reference_kind == "baseline" else "Official Resizer"
+        timing = ("未提供 baseline 的 tool/flow runtime；Runtime 計分設為中性，明細不列假設值。"
+                  if reference_kind == "baseline" else "Runtime 使用主辦方量測的數據，與自身相比不加不扣分。")
+        lines[0] = f"# {title} 官方參考成績"
+        lines[4:4] = ["來源：主辦方提供的參考 CSV 與暫定評分設定。僅供比較，沒有重新評測或核發提交認證。",
+                      "", timing, ""]
     if output is None:
         output = result / "report.md"
     with NamedTemporaryFile(mode="w", encoding="utf-8", dir=output.parent, delete=False) as temp:
-        temp.write("\n".join(lines) + "\n")
+        temp.write("\n".join(lines).rstrip() + "\n")
         tmp = Path(temp.name)
     tmp.replace(output)
     return 1 if errors else 0
@@ -304,10 +331,12 @@ if __name__ == "__main__":
     parser.add_argument("run_directory", type=Path)
     parser.add_argument("--output", type=Path)
     parser.add_argument("-c", "--cases", nargs="+")
+    parser.add_argument("--reference-kind", choices=("baseline", "official_resizer"),
+                        help="Render a verified organizer reference CSV archive, not a submission")
     args = parser.parse_args()
     if not score_directory(args.run_directory).is_dir():
         parser.error("run_directory is missing data/ (or legacy scores/ or score_for_ai/)")
     try:
-        sys.exit(render(args.run_directory, args.output, args.cases))
+        sys.exit(render(args.run_directory, args.output, args.cases, args.reference_kind))
     except ValueError as exc:
         parser.error(str(exc))

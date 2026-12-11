@@ -1,0 +1,502 @@
+{
+  "score": 0.6952093258524595,
+  "higher_is_better": true,
+  "status": "provisional",
+  "components": {
+    "ppa": 0.7372900788718872,
+    "hold_penalty": 0.1754140377758202,
+    "erc_penalty": -0.13333328475639253,
+    "runtime_penalty": 0.0,
+    "displacement_penalty": 0.0,
+    "overflow_penalty": 0.0
+  },
+  "scenarios": {
+    "BC": {
+      "mode": "functional",
+      "weight": 0.3333333333333333,
+      "hold_weight": 0.16666666666666666,
+      "weighted_terms": {
+        "hold_tns": 0.0,
+        "hold_wns": 0.0,
+        "setup_tns": 0.326269460752911,
+        "setup_wns": 0.3895780189467623,
+        "dynamic_power": -0.0043831168831168785,
+        "leakage_power": -0.009898477157360407,
+        "slew": 0.0,
+        "cap": 0.0,
+        "fanout": -0.09999996666667779
+      }
+    },
+    "TC": {
+      "mode": "functional",
+      "weight": 0.3333333333333333,
+      "hold_weight": 0.16666666666666666,
+      "weighted_terms": {
+        "hold_tns": 0.0,
+        "hold_wns": 0.0,
+        "setup_tns": 0.361794667549815,
+        "setup_wns": 0.41851845409750577,
+        "dynamic_power": -0.004329004329004333,
+        "leakage_power": -0.010130718954248365,
+        "slew": 0.0,
+        "cap": 0.0,
+        "fanout": -0.09999996666667779
+      }
+    },
+    "WC": {
+      "mode": "functional",
+      "weight": 0.3333333333333333,
+      "hold_weight": 0.16666666666666666,
+      "weighted_terms": {
+        "hold_tns": 0.0,
+        "hold_wns": 0.0,
+        "setup_tns": 0.3555759445222795,
+        "setup_wns": 0.404403009068611,
+        "dynamic_power": -0.0057120500782472695,
+        "leakage_power": -0.009815950920245406,
+        "slew": -0.09999995426914422,
+        "cap": 0.0,
+        "fanout": -0.09999996666667779
+      }
+    },
+    "BC_test": {
+      "mode": "scan test",
+      "weight": 0.0,
+      "hold_weight": 0.16666666666666666,
+      "weighted_terms": {
+        "hold_tns": 0.7996242121393816,
+        "hold_wns": 0.2528600145155395,
+        "setup_tns": 0.0,
+        "setup_wns": 0.0,
+        "dynamic_power": 0.0,
+        "leakage_power": 0.0,
+        "slew": 0.0,
+        "cap": 0.0,
+        "fanout": -0.09999996666667779
+      }
+    },
+    "TC_test": {
+      "mode": "scan test",
+      "weight": 0.0,
+      "hold_weight": 0.16666666666666666,
+      "weighted_terms": {
+        "hold_tns": 0.0,
+        "hold_wns": 0.0,
+        "setup_tns": 0.0,
+        "setup_wns": 0.0,
+        "dynamic_power": 0.0,
+        "leakage_power": 0.0,
+        "slew": 0.0,
+        "cap": 0.0,
+        "fanout": -0.09999996666667779
+      }
+    },
+    "WC_test": {
+      "mode": "scan test",
+      "weight": 0.0,
+      "hold_weight": 0.16666666666666666,
+      "weighted_terms": {
+        "hold_tns": 0.0,
+        "hold_wns": 0.0,
+        "setup_tns": 0.0,
+        "setup_wns": 0.0,
+        "dynamic_power": 0.0,
+        "leakage_power": 0.0,
+        "slew": -0.09999995426914422,
+        "cap": 0.0,
+        "fanout": -0.09999996666667779
+      }
+    }
+  },
+  "config": {
+    "status": "provisional",
+    "weights": {
+      "setup_tns": 1.0,
+      "setup_wns": 1.0,
+      "dynamic_power": 0.05,
+      "leakage_power": 0.05,
+      "hold_tns": 1.0,
+      "hold_wns": 1.0,
+      "slew": 0.1,
+      "cap": 0.1,
+      "fanout": 0.1,
+      "tool_runtime": 0.05,
+      "flow_runtime": 0.05,
+      "displacement": 0.05,
+      "max_overflow": 1.0,
+      "total_overflow": 1.0
+    },
+    "scenarios": {
+      "BC": {
+        "mode": "functional",
+        "weight": 0.3333333333333333,
+        "hold_weight": 0.3333333333333333,
+        "hold_tns_tolerance_ns": 1.0,
+        "hold_wns_tolerance_ns": 0.01
+      },
+      "TC": {
+        "mode": "functional",
+        "weight": 0.3333333333333333,
+        "hold_weight": 0.3333333333333333,
+        "hold_tns_tolerance_ns": 1.0,
+        "hold_wns_tolerance_ns": 0.01
+      },
+      "WC": {
+        "mode": "functional",
+        "weight": 0.3333333333333333,
+        "hold_weight": 0.3333333333333333,
+        "hold_tns_tolerance_ns": 1.0,
+        "hold_wns_tolerance_ns": 0.01
+      }
+    },
+    "scan_scenarios": {
+      "BC": {
+        "mode": "functional",
+        "weight": 0.3333333333333333,
+        "hold_weight": 0.16666666666666666,
+        "hold_tns_tolerance_ns": 1.0,
+        "hold_wns_tolerance_ns": 0.01
+      },
+      "TC": {
+        "mode": "functional",
+        "weight": 0.3333333333333333,
+        "hold_weight": 0.16666666666666666,
+        "hold_tns_tolerance_ns": 1.0,
+        "hold_wns_tolerance_ns": 0.01
+      },
+      "WC": {
+        "mode": "functional",
+        "weight": 0.3333333333333333,
+        "hold_weight": 0.16666666666666666,
+        "hold_tns_tolerance_ns": 1.0,
+        "hold_wns_tolerance_ns": 0.01
+      },
+      "BC_test": {
+        "mode": "scan test",
+        "weight": 0.0,
+        "hold_weight": 0.16666666666666666,
+        "hold_tns_tolerance_ns": 1.0,
+        "hold_wns_tolerance_ns": 0.01
+      },
+      "TC_test": {
+        "mode": "scan test",
+        "weight": 0.0,
+        "hold_weight": 0.16666666666666666,
+        "hold_tns_tolerance_ns": 1.0,
+        "hold_wns_tolerance_ns": 0.01
+      },
+      "WC_test": {
+        "mode": "scan test",
+        "weight": 0.0,
+        "hold_weight": 0.16666666666666666,
+        "hold_tns_tolerance_ns": 1.0,
+        "hold_wns_tolerance_ns": 0.01
+      }
+    },
+    "epsilon": {
+      "time_ns": 1e-06,
+      "slew_ps": 0.001,
+      "cap_ff": 1e-06,
+      "fanout": 1e-06,
+      "displacement_um": 1e-06,
+      "overflow": 1e-06
+    },
+    "overflow_thresholds": {
+      "max": 0.0,
+      "total": 0.0
+    }
+  },
+  "runtimes": {
+    "tool_s": 376.151,
+    "flow_s": 849.9203723740065,
+    "reference_tool_s": 376.151,
+    "reference_flow_s": 849.9203723740065
+  },
+  "eligibility": "unverified_dummy",
+  "note": "Numerical Section 3.3.1 score only; mandatory legality checks and ranking remain separate.",
+  "design": "jpeg/scan",
+  "configuration": "jpeg_p55_h35_scan",
+  "inputs": {
+    "baseline": {
+      "path": "/home/syhuang/repos/ISPD27-Contest/evaluator/reference_results/jpeg/scan/baseline.csv",
+      "sha256": "13acfaac8921def2ecb9314eb0bdbbe33d015379baf16bafcf147a6ea5015efd"
+    },
+    "candidate": {
+      "path": "/home/syhuang/repos/ISPD27-Contest/solutions/official_resizer/runs/20261211T133252/data/jpeg_scan_summary.csv",
+      "sha256": "663ad086d1dc5ce739fec8b7390ebd359e4937ac1bf8533eac9f5b7861587951"
+    },
+    "reference": {
+      "path": "/home/syhuang/repos/ISPD27-Contest/evaluator/reference_results/jpeg/scan/resizer.csv",
+      "sha256": "663ad086d1dc5ce739fec8b7390ebd359e4937ac1bf8533eac9f5b7861587951"
+    },
+    "config": {
+      "path": "/home/syhuang/repos/ISPD27-Contest/evaluator/config/scoring_config.json",
+      "sha256": "c445b1d13acd3f0140c1652686e8f99b30c1da0ffd06a7ab29963a11e4ca4d41"
+    },
+    "runtimes": {
+      "sha256": "8f913b3081c92dec7439a5e02d66b11379a5d762105bd0372c41fe33439cd6ae",
+      "source": "/home/syhuang/repos/ISPD27-Contest/evaluator/reference_results/jpeg/scan/runtimes.json",
+      "note": "Candidate is the organizer Resizer reference."
+    }
+  },
+  "raw_metrics": {
+    "baseline": {
+      "BC": {
+        "setup_wns_ns": -0.3507136262095901,
+        "setup_tns_ns": -197.93688545143794,
+        "hold_wns_ns": -0.0015386164626125889,
+        "hold_tns_ns": -0.011612127972286057,
+        "dynamic_power_w": 0.308,
+        "leakage_power_w": 9.85e-05,
+        "slew_violation_sum_ps": 0.0,
+        "cap_violation_sum_ff": 0.0,
+        "fanout_violation_sum": 3.0,
+        "average_displacement_um": 0.0,
+        "max_global_routing_overflow": 0.0,
+        "global_routing_overflow": 0.0
+      },
+      "BC_test": {
+        "setup_wns_ns": 0.0,
+        "setup_tns_ns": 0.0,
+        "hold_wns_ns": -0.0284232777340001,
+        "hold_tns_ns": -51.93769346481959,
+        "dynamic_power_w": 0.308,
+        "leakage_power_w": 9.86e-05,
+        "slew_violation_sum_ps": 0.0,
+        "cap_violation_sum_ff": 0.0,
+        "fanout_violation_sum": 3.0,
+        "average_displacement_um": 0.0,
+        "max_global_routing_overflow": 0.0,
+        "global_routing_overflow": 0.0
+      },
+      "TC": {
+        "setup_wns_ns": -0.48948417737027194,
+        "setup_tns_ns": -277.0737250714814,
+        "hold_wns_ns": 0.0,
+        "hold_tns_ns": 0.0,
+        "dynamic_power_w": 0.23099999999999998,
+        "leakage_power_w": 0.000153,
+        "slew_violation_sum_ps": 0.0,
+        "cap_violation_sum_ff": 0.0,
+        "fanout_violation_sum": 3.0,
+        "average_displacement_um": 0.0,
+        "max_global_routing_overflow": 0.0,
+        "global_routing_overflow": 0.0
+      },
+      "TC_test": {
+        "setup_wns_ns": 0.0,
+        "setup_tns_ns": 0.0,
+        "hold_wns_ns": -0.023185772838827275,
+        "hold_tns_ns": -24.357836733897322,
+        "dynamic_power_w": 0.23099999999999998,
+        "leakage_power_w": 0.000153,
+        "slew_violation_sum_ps": 0.0,
+        "cap_violation_sum_ff": 0.0,
+        "fanout_violation_sum": 3.0,
+        "average_displacement_um": 0.0,
+        "max_global_routing_overflow": 0.0,
+        "global_routing_overflow": 0.0
+      },
+      "WC": {
+        "setup_wns_ns": -0.7570868962023867,
+        "setup_tns_ns": -456.03312242160456,
+        "hold_wns_ns": 0.0,
+        "hold_tns_ns": 0.0,
+        "dynamic_power_w": 0.19169999999999998,
+        "leakage_power_w": 0.000978,
+        "slew_violation_sum_ps": 2186.706383706,
+        "cap_violation_sum_ff": 0.0,
+        "fanout_violation_sum": 3.0,
+        "average_displacement_um": 0.0,
+        "max_global_routing_overflow": 0.0,
+        "global_routing_overflow": 0.0
+      },
+      "WC_test": {
+        "setup_wns_ns": 0.0,
+        "setup_tns_ns": 0.0,
+        "hold_wns_ns": -0.013499049154690931,
+        "hold_tns_ns": -0.8749240811278131,
+        "dynamic_power_w": 0.19169999999999998,
+        "leakage_power_w": 0.000977,
+        "slew_violation_sum_ps": 2186.706383706,
+        "cap_violation_sum_ff": 0.0,
+        "fanout_violation_sum": 3.0,
+        "average_displacement_um": 0.0,
+        "max_global_routing_overflow": 0.0,
+        "global_routing_overflow": 0.0
+      }
+    },
+    "candidate": {
+      "BC": {
+        "setup_wns_ns": -0.21408369607124164,
+        "setup_tns_ns": -133.35612489835603,
+        "hold_wns_ns": 0.0,
+        "hold_tns_ns": 0.0,
+        "dynamic_power_w": 0.33499999999999996,
+        "leakage_power_w": 0.000118,
+        "slew_violation_sum_ps": 0.0,
+        "cap_violation_sum_ff": 0.0,
+        "fanout_violation_sum": 0.0,
+        "average_displacement_um": 0.029975076058974807,
+        "max_global_routing_overflow": 0.0,
+        "global_routing_overflow": 0.0
+      },
+      "BC_test": {
+        "setup_wns_ns": 0.0,
+        "setup_tns_ns": 0.0,
+        "hold_wns_ns": -0.012528853005169911,
+        "hold_tns_ns": -1.7996250117635937,
+        "dynamic_power_w": 0.33499999999999996,
+        "leakage_power_w": 0.000118,
+        "slew_violation_sum_ps": 0.0,
+        "cap_violation_sum_ff": 0.0,
+        "fanout_violation_sum": 0.0,
+        "average_displacement_um": 0.029975076058974807,
+        "max_global_routing_overflow": 0.0,
+        "global_routing_overflow": 0.0
+      },
+      "TC": {
+        "setup_wns_ns": -0.2846264346705305,
+        "setup_tns_ns": -176.82992918425063,
+        "hold_wns_ns": 0.0,
+        "hold_tns_ns": 0.0,
+        "dynamic_power_w": 0.251,
+        "leakage_power_w": 0.000184,
+        "slew_violation_sum_ps": 0.0,
+        "cap_violation_sum_ff": 0.0,
+        "fanout_violation_sum": 0.0,
+        "average_displacement_um": 0.029975076058974807,
+        "max_global_routing_overflow": 0.0,
+        "global_routing_overflow": 0.0
+      },
+      "TC_test": {
+        "setup_wns_ns": 0.0,
+        "setup_tns_ns": 0.0,
+        "hold_wns_ns": -0.001108474427790617,
+        "hold_tns_ns": -0.001773803333531381,
+        "dynamic_power_w": 0.251,
+        "leakage_power_w": 0.000184,
+        "slew_violation_sum_ps": 0.0,
+        "cap_violation_sum_ff": 0.0,
+        "fanout_violation_sum": 0.0,
+        "average_displacement_um": 0.029975076058974807,
+        "max_global_routing_overflow": 0.0,
+        "global_routing_overflow": 0.0
+      },
+      "WC": {
+        "setup_wns_ns": -0.45091908165473543,
+        "setup_tns_ns": -293.87871453867416,
+        "hold_wns_ns": 0.0,
+        "hold_tns_ns": 0.0,
+        "dynamic_power_w": 0.2136,
+        "leakage_power_w": 0.00117,
+        "slew_violation_sum_ps": 0.0,
+        "cap_violation_sum_ff": 0.0,
+        "fanout_violation_sum": 0.0,
+        "average_displacement_um": 0.029975076058974807,
+        "max_global_routing_overflow": 0.0,
+        "global_routing_overflow": 0.0
+      },
+      "WC_test": {
+        "setup_wns_ns": 0.0,
+        "setup_tns_ns": 0.0,
+        "hold_wns_ns": 0.0,
+        "hold_tns_ns": 0.0,
+        "dynamic_power_w": 0.2136,
+        "leakage_power_w": 0.00117,
+        "slew_violation_sum_ps": 0.0,
+        "cap_violation_sum_ff": 0.0,
+        "fanout_violation_sum": 0.0,
+        "average_displacement_um": 0.029975076058974807,
+        "max_global_routing_overflow": 0.0,
+        "global_routing_overflow": 0.0
+      }
+    },
+    "reference": {
+      "BC": {
+        "setup_wns_ns": -0.21408369607124164,
+        "setup_tns_ns": -133.35612489835603,
+        "hold_wns_ns": 0.0,
+        "hold_tns_ns": 0.0,
+        "dynamic_power_w": 0.33499999999999996,
+        "leakage_power_w": 0.000118,
+        "slew_violation_sum_ps": 0.0,
+        "cap_violation_sum_ff": 0.0,
+        "fanout_violation_sum": 0.0,
+        "average_displacement_um": 0.029975076058974807,
+        "max_global_routing_overflow": 0.0,
+        "global_routing_overflow": 0.0
+      },
+      "BC_test": {
+        "setup_wns_ns": 0.0,
+        "setup_tns_ns": 0.0,
+        "hold_wns_ns": -0.012528853005169911,
+        "hold_tns_ns": -1.7996250117635937,
+        "dynamic_power_w": 0.33499999999999996,
+        "leakage_power_w": 0.000118,
+        "slew_violation_sum_ps": 0.0,
+        "cap_violation_sum_ff": 0.0,
+        "fanout_violation_sum": 0.0,
+        "average_displacement_um": 0.029975076058974807,
+        "max_global_routing_overflow": 0.0,
+        "global_routing_overflow": 0.0
+      },
+      "TC": {
+        "setup_wns_ns": -0.2846264346705305,
+        "setup_tns_ns": -176.82992918425063,
+        "hold_wns_ns": 0.0,
+        "hold_tns_ns": 0.0,
+        "dynamic_power_w": 0.251,
+        "leakage_power_w": 0.000184,
+        "slew_violation_sum_ps": 0.0,
+        "cap_violation_sum_ff": 0.0,
+        "fanout_violation_sum": 0.0,
+        "average_displacement_um": 0.029975076058974807,
+        "max_global_routing_overflow": 0.0,
+        "global_routing_overflow": 0.0
+      },
+      "TC_test": {
+        "setup_wns_ns": 0.0,
+        "setup_tns_ns": 0.0,
+        "hold_wns_ns": -0.001108474427790617,
+        "hold_tns_ns": -0.001773803333531381,
+        "dynamic_power_w": 0.251,
+        "leakage_power_w": 0.000184,
+        "slew_violation_sum_ps": 0.0,
+        "cap_violation_sum_ff": 0.0,
+        "fanout_violation_sum": 0.0,
+        "average_displacement_um": 0.029975076058974807,
+        "max_global_routing_overflow": 0.0,
+        "global_routing_overflow": 0.0
+      },
+      "WC": {
+        "setup_wns_ns": -0.45091908165473543,
+        "setup_tns_ns": -293.87871453867416,
+        "hold_wns_ns": 0.0,
+        "hold_tns_ns": 0.0,
+        "dynamic_power_w": 0.2136,
+        "leakage_power_w": 0.00117,
+        "slew_violation_sum_ps": 0.0,
+        "cap_violation_sum_ff": 0.0,
+        "fanout_violation_sum": 0.0,
+        "average_displacement_um": 0.029975076058974807,
+        "max_global_routing_overflow": 0.0,
+        "global_routing_overflow": 0.0
+      },
+      "WC_test": {
+        "setup_wns_ns": 0.0,
+        "setup_tns_ns": 0.0,
+        "hold_wns_ns": 0.0,
+        "hold_tns_ns": 0.0,
+        "dynamic_power_w": 0.2136,
+        "leakage_power_w": 0.00117,
+        "slew_violation_sum_ps": 0.0,
+        "cap_violation_sum_ff": 0.0,
+        "fanout_violation_sum": 0.0,
+        "average_displacement_um": 0.029975076058974807,
+        "max_global_routing_overflow": 0.0,
+        "global_routing_overflow": 0.0
+      }
+    }
+  }
+}
