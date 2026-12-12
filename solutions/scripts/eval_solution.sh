@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
-usage() { printf 'Usage: %s -s <solution_name> [-c <case> [<case> ...]] [--from-solution <name> --from-run <timestamp>] [--no-keep-out-dir]\n' "${0##*/}"; }
+usage() { printf 'Usage: %s -s <solution_name> [-c <case> [<case> ...]] [--from-solution <name> --from-run <timestamp>] [--no-keep-out-dir] [--gpu]\n' "${0##*/}"; }
 die() { printf 'Error: %s\n' "$*" >&2; exit 2; }
 solution=
 from_solution=
 from_run=
 keep=1
+gpu_args=()
 all_cases=(aes aes/scan jpeg jpeg/scan nyuzi coralnpu)
 cases=()
 while (($#)); do
@@ -29,6 +30,7 @@ while (($#)); do
             ;;
         --from-solution) [[ $# -ge 2 && -z "$from_solution" && -n "$2" && "$2" != -* ]] || die 'Specify --from-solution once with a name.'; from_solution=$2; shift 2 ;;
         --from-run) [[ $# -ge 2 && -z "$from_run" && -n "$2" && "$2" != -* ]] || die 'Specify --from-run once with a timestamp.'; from_run=$2; shift 2 ;;
+        --gpu) [[ ${#gpu_args[@]} -eq 0 ]] || die "Specify --gpu only once."; gpu_args=(--gpus all); shift ;;
         --no-keep-out-dir) keep=0; shift ;;
         --keep-out-dir) keep=1; shift ;; # Backward compatibility
         -h|--help) usage; exit 0 ;;
@@ -73,7 +75,7 @@ mkdir -- "$result/data"
 python3 "$here/internal/chain_run.py" manifest "$result" "$solution" "$from_solution" "$from_run" "${cases[@]}"
 printf 'Results: %s\nCases: %s\n' "$result" "${cases[*]}"
 docker_rc=0
-docker run --rm --pull=never --network=none --user "$(id -u):$(id -g)" \
+docker run --rm --pull=never --network=none "${gpu_args[@]}" --user "$(id -u):$(id -g)" \
     --mount "type=bind,src=$root,dst=/source,readonly" \
     --mount "type=bind,src=$result,dst=/export" \
     -e "NUM_THREADS=$threads" -e "KEEP_RUN_ARTIFACT=$keep" \
