@@ -60,7 +60,7 @@ solutions/scripts/eval_solution.sh -s B_solution --from-solution A_solution --fr
 - [best/run/report.md](best/run/report.md)：目前分數最高的那一次跑分。
 - [best/solution/](best/solution/)：目錄內以該方案的名稱提供連結，例如 `best/solution/resizer_hold_uncapped/`。
 
-每次評測結束都會更新比較。現階段只比較 `baseline`、`official_resizer` 和 `resizer_hold_uncapped`；同一次跑分須有全部六案的有效分數才計入，六案各權重 1。同分保留現任。這是本地比較，不代表可提交競賽。兩份官方參考成績不必重跑。
+一般評測結束會更新比較；接續模式不參與。`solutions/` 下所有有 `run.sh` 的方案都會自動參與，不需另外登記。同一次跑分須有使用目前評分設定的全部六案有效分數才計入，六案各權重 1。同分保留現任。這是本地比較，不代表可提交競賽。兩份官方參考成績不必重跑。
 
 ## 5. 用 LLM 產生 solution.md
 

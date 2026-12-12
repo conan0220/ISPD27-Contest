@@ -7,12 +7,14 @@ import json
 import math
 import os
 from pathlib import Path
+import re
 import tempfile
 
 from score_json2md import CASES, REFERENCES, score_directory, unpack, verify_reference
 
-PARTICIPANTS = ("baseline", "official_resizer", "resizer_hold_uncapped")
-OFFICIAL = frozenset(PARTICIPANTS[:2])
+OFFICIAL = frozenset(("baseline", "official_resizer"))
+RESERVED = frozenset(("best", "scripts", "solution_template"))
+SOLUTION_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]*")
 SOLUTIONS = Path(__file__).resolve().parents[2]
 
 
@@ -52,6 +54,17 @@ def set_link(path, target):
         staged.replace(path)
 
 
+def solution_directories(solutions):
+    for path in sorted(solutions.iterdir()):
+        if path.name in RESERVED or SOLUTION_NAME.fullmatch(path.name) is None:
+            continue
+        if path.is_symlink() or not path.is_dir():
+            continue
+        entry = path / "run.sh"
+        if entry.is_file() and not entry.is_symlink():
+            yield path
+
+
 def update(solutions=SOLUTIONS):
     best = solutions / "best"
     if best.is_symlink():
@@ -72,18 +85,18 @@ def update(solutions=SOLUTIONS):
                 raise ValueError(f"Unexpected symlink: {solution_link}")
             solution_link.unlink()
         solution_link.mkdir(exist_ok=True)
-        for name in PARTICIPANTS:
-            path = solution_link / name
-            if os.path.lexists(path) and (
-                not path.is_symlink() or os.readlink(path) != f"../../{name}"
-            ):
+        managed_links = []
+        for path in solution_link.iterdir():
+            if (SOLUTION_NAME.fullmatch(path.name) is None or path.name in RESERVED
+                    or not path.is_symlink() or os.readlink(path) != f"../../{path.name}"):
                 raise ValueError(f"Unexpected entry: {path}")
+            managed_links.append(path)
         incumbent = os.readlink(pointer) if pointer.is_symlink() else None
         candidates = []
-        for name in PARTICIPANTS:
-            solution = solutions / name
+        for solution in solution_directories(solutions):
+            name = solution.name
             runs = solution / "runs"
-            if solution.is_symlink() or runs.is_symlink() or not runs.is_dir():
+            if runs.is_symlink() or not runs.is_dir():
                 continue
             for run in sorted(runs.iterdir()):
                 value = total_for(run, name, policy_hash)
@@ -92,19 +105,16 @@ def update(solutions=SOLUTIONS):
         if not candidates:
             if pointer.is_symlink():
                 pointer.unlink()
-            for name in PARTICIPANTS:
-                link = solution_link / name
-                if link.is_symlink():
-                    link.unlink()
+            for link in managed_links:
+                link.unlink()
             return None
         # Exact ties retain the current winner; otherwise use path order.
         score, target = min(candidates, key=lambda x: (-x[0], x[1] != incumbent, x[1]))
         winner = Path(target).parts[1]
         set_link(solution_link / winner, f"../../{winner}")
         set_link(pointer, target)
-        for name in PARTICIPANTS:
-            stale = solution_link / name
-            if name != winner and stale.is_symlink():
+        for stale in managed_links:
+            if stale.name != winner:
                 stale.unlink()
         return score, target
 

@@ -15,11 +15,13 @@ class BestTests(unittest.TestCase):
         self.root = Path(tmp.name)
         for name in ("baseline", "official_resizer"):
             shutil.copytree(SOLUTIONS / name / "runs", self.root / name / "runs")
+            (self.root / name / "run.sh").touch()
         self.reference = next((self.root / "official_resizer" / "runs").iterdir())
 
     def experiment(self, label, gain=0, name="resizer_hold_uncapped"):
         run = self.root / name / "runs" / label
         shutil.copytree(self.reference, run)
+        (run.parent.parent / "run.sh").touch()
         for path in (run / "data").glob("*_score.json"):
             data = json.loads(path.read_text())
             data["eligibility"] = "design_and_runtime_checks_passed"
@@ -28,19 +30,30 @@ class BestTests(unittest.TestCase):
             path.write_text(json.dumps(data))
         return run
 
-    def test_complete_only_and_whitelist(self):
+    def test_discovers_new_solutions_and_only_counts_complete_runs(self):
         run = self.experiment("partial", 20)
         (run / "data/coralnpu_score.json").unlink()
-        self.experiment("full", 40, name="not_enrolled")
+        non_solution = self.experiment("full", 40, name="not_a_solution")
+        (non_solution.parent.parent / "run.sh").unlink()
+        self.experiment("full", 50, name="scripts")
+        (self.root / "external_symlink").symlink_to(non_solution.parent.parent)
         self.assertIn("/official_resizer/", update(self.root)[1])
-        winner = self.experiment("complete", 1)
+        winner = self.experiment("complete", 1, name="brand_new_solution")
         update(self.root)
         self.assertEqual((self.root / "best/run").resolve(), winner)
         named_links = self.root / "best/solution"
         self.assertFalse(named_links.is_symlink())
-        self.assertEqual([p.name for p in named_links.iterdir()], ["resizer_hold_uncapped"])
-        self.assertEqual((named_links / "resizer_hold_uncapped").resolve(), winner.parent.parent)
+        self.assertEqual([p.name for p in named_links.iterdir()], ["brand_new_solution"])
+        self.assertEqual((named_links / "brand_new_solution").resolve(), winner.parent.parent)
         self.assertTrue((self.root / "best/run/report.md").is_file())
+
+    def test_removes_stale_link_when_an_old_solution_is_removed(self):
+        winner = self.experiment("full", 1, name="new_name")
+        update(self.root)
+        shutil.rmtree(winner.parent.parent)
+        self.assertIn("/official_resizer/", update(self.root)[1])
+        self.assertEqual([p.name for p in (self.root / "best/solution").iterdir()],
+                         ["official_resizer"])
 
     def test_migrates_existing_alias_and_keeps_runs(self):
         best = self.root / "best"
