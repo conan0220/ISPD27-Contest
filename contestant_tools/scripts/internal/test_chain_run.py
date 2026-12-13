@@ -44,7 +44,7 @@ class ChainTests(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name)
-        self.run = self.root / "optimization/solutions/A/runs" / STAMP
+        self.run = self.root / "contestant_tools/solutions/A/runs" / STAMP
         fixture(self.run / "aes", "aes")
         fixture(self.run / "jpeg_scan", "jpeg/scan")
         ch.write(self.run / "run.json", {"mode": "standalone", "cases": ["aes", "jpeg/scan"]})
@@ -77,7 +77,7 @@ class ChainTests(unittest.TestCase):
         (official / "input.v").write_text("golden")
         (official / "mcmm.tcl").write_text("official config")
         case = "jpeg/scan"
-        data = self.root / "optimization/solutions/B/runs/20261211T170000/data"
+        data = self.root / "contestant_tools/solutions/B/runs/20261211T170000/data"
         data.mkdir(parents=True)
         ch.write(data.parent / "run.json", {"mode": "continuation", "solution": "B",
                                            "source": {"solution": "A", "run": STAMP}, "cases": [case]})
@@ -104,14 +104,14 @@ class ChainTests(unittest.TestCase):
         self.assertEqual(ch.source_time(data.parent, case, prior), 15)
 
     def test_user_entry_modes(self):
-        scripts = self.root / "optimization/scripts"
+        scripts = self.root / "contestant_tools/scripts"
         internal = scripts / "internal"
         internal.mkdir(parents=True)
         for name in ("eval_solution.sh", "internal/chain_run.py"):
             shutil.copyfile(SCRIPTS / name, scripts / name)
         (internal / "generate_score_report.sh").write_text("#!/bin/bash\nexit 0\n")
         (internal / "update_best.py").write_text('print("BEST TEST MARKER")\n')
-        sol = self.root / "optimization/solutions/B"
+        sol = self.root / "contestant_tools/solutions/B"
         sol.mkdir(parents=True)
         (sol / "run.sh").touch()
         fake = self.root / "docker"
@@ -128,7 +128,7 @@ class ChainTests(unittest.TestCase):
         a = run(*source)
         self.assertEqual(a.returncode, 0, a.stderr)
         self.assertIn("Cases: aes jpeg/scan", a.stdout)
-        self.assertIn("optimization/solutions/B/runs/", a.stdout)
+        self.assertIn("contestant_tools/solutions/B/runs/", a.stdout)
         self.assertNotIn("BEST TEST MARKER", a.stdout)
         b = run(*source, "-c", "jpeg/scan")
         self.assertEqual(b.returncode, 0, b.stderr)

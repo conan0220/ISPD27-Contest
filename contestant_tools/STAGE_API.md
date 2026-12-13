@@ -1,6 +1,6 @@
 # Stage API
 
-這份文件給在 `optimization/solutions/<solution_name>/stages/001.tcl` 寫優化演算法的開發者。終端操作請看 [CLI 使用指南](README.md)。
+這份文件給在 `contestant_tools/solutions/<solution_name>/stages/001.tcl` 寫優化演算法的開發者。終端操作請看 [CLI 使用指南](README.md)。
 
 Stage 開始前，設計與 MCMM 情境已載入。同一 pipeline 的 stages 共用記憶體中的電路；不要自行啟動另一個 OpenROAD 或讀寫 DEF／Verilog。
 

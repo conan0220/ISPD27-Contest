@@ -1,11 +1,11 @@
 ---
 name: write-solution-overview
-description: 依 optimization/README.md 的三步開發流程撰寫或更新單一 ISPD27 solution 的 solution.md。說明問題情境、對應解法與接受條件；不改演算法或產生跑分。
+description: 依 contestant_tools/README.md 的三步開發流程撰寫或更新單一 ISPD27 solution 的 solution.md。說明問題情境、對應解法與接受條件；不改演算法或產生跑分。
 ---
 
 # 撰寫 solution.md
 
-先讀 [README 的開發流程](../../README.md#開發一個-solution)。在 `optimization/solutions/<solution_name>/solution.md` 用繁體中文說明這份方案解決的一個或多個情境。以實際程式為準。
+先讀 [README 的開發流程](../../README.md#開發一個-solution)。在 `contestant_tools/solutions/<solution_name>/solution.md` 用繁體中文說明這份方案解決的一個或多個情境。以實際程式為準。
 
 ## 寫作前先核對
 

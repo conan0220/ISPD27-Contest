@@ -14,7 +14,7 @@ mkdir -p "$HOME" "$TMPDIR" "$work/repo/solutions" "$work/runs"
 cp -RP /source/benchmarks /source/platform /source/evaluator "$work/repo/"
 # Keep the legacy layout in scratch for standalone solvers with repo-relative resources.
 # Stage only the solver's source, not previous or currently mounted results.
-solver_src="/source/optimization/solutions/$solution"
+solver_src="/source/contestant_tools/solutions/$solution"
 solver_dst="$work/repo/solutions/$solution"
 mkdir -- "$solver_dst"
 (
@@ -31,11 +31,11 @@ export PATH="/opt/oss-cad-suite/bin:/install/OpenROAD/bin:$PATH"
 export OPENROAD_EXE=/install/OpenROAD/bin/openroad YOSYS_EXE=/opt/oss-cad-suite/bin/yosys
 set -u
 failed=0
-chain=/source/optimization/scripts/internal/chain_run.py
-chain_exec=/source/optimization/scripts/internal/run_continued_solver.sh
+chain=/source/contestant_tools/scripts/internal/chain_run.py
+chain_exec=/source/contestant_tools/scripts/internal/run_continued_solver.sh
 previous=
 if [[ -n "${FROM_RUN:-}" ]]; then
-    previous="/source/optimization/solutions/$FROM_SOLUTION/runs/$FROM_RUN"
+    previous="/source/contestant_tools/solutions/$FROM_SOLUTION/runs/$FROM_RUN"
 fi
 for bench in "$@"; do
     name=$(printf '%s' "$bench" | tr / _)
@@ -79,7 +79,7 @@ for bench in "$@"; do
                         --candidate "$out/evaluation/summary.csv" --reference "$ref/resizer.csv" \
                         --runtimes "$out/evaluation/runtimes.json" --output "$out/evaluation/score.json" >> "$log" 2>&1; then
                     stage=export
-                    if python3 /source/optimization/scripts/internal/raw_metrics.py \
+                    if python3 /source/contestant_tools/scripts/internal/raw_metrics.py \
                             "$out/evaluation/score.json" "$export_data/.$name.json.tmp" \
                             "$ref/baseline.csv" "$out/evaluation/summary.csv" "$ref/resizer.csv" >> "$log" 2>&1 &&
                             cp -- "$out/evaluation/summary.csv" "$export_data/.$name.csv.tmp" &&

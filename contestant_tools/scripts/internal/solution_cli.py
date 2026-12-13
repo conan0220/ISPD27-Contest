@@ -66,7 +66,7 @@ def create(name, sources):
             rel = f"stages/{i:03}.tcl"
             content = origin.read_bytes() if origin else (
                 "# Implement your optimization here; the design is already loaded.\n"
-                "# See optimization/STAGE_API.md for shared stage functions.\n"
+                "# See contestant_tools/STAGE_API.md for shared stage functions.\n"
             ).encode()
             (work / rel).write_bytes(content)
             records.append({"name": label, "file": rel})
