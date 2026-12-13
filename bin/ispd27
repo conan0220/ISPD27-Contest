@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+set -euo pipefail
+die() { printf 'Error: %s\n' "$*" >&2; exit 2; }
+usage() {
+    cat <<'EOF'
+Usage: ispd27 solution create <name> [--stages <solution> ...]
+       ispd27 solution list
+       ispd27 solution show <name>
+       ispd27 eval <name> [eval options]
+Run 'ispd27 eval --help' for the existing evaluator options.
+EOF
+}
+root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)
+scripts="$root/solutions/scripts"
+case "${1:-}" in
+    -h|--help|'') usage ;;
+    solution)
+        shift
+        case "${1:-}" in
+            create)
+                shift
+                if [[ "${1:-}" == --help || "${1:-}" == -h ]]; then usage; exit; fi
+                (($#)) || die 'Specify a solution name.'
+                exec "$scripts/create_solution.sh" -s "$@" ;;
+            list|show) exec python3 "$scripts/internal/solution_cli.py" "$@" ;;
+            -h|--help|'') usage ;;
+            *) die "Unknown solution command: $1" ;;
+        esac ;;
+    eval)
+        shift
+        (($#)) || { usage >&2; exit 2; }
+        if [[ "$1" == --help || "$1" == -h || "${2:-}" == --help || "${2:-}" == -h ]]; then
+            exec "$scripts/eval_solution.sh" --help
+        fi
+        name=$1; shift
+        exec "$scripts/eval_solution.sh" -s "$name" "$@" ;;
+    *) die "Unknown command: $1" ;;
+esac

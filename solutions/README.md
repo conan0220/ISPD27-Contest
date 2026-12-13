@@ -1,71 +1,78 @@
-# Solution 跑分指南
+# ISPD27 Solution 使用指南
 
-## 1. 建立 solution
+## Big picture
 
-在 lab server 的 repo 根目錄執行：
+用 `ispd27` 建立優化方案、決定執行順序，再評測輸出電路。
 
-```bash
-solutions/scripts/create_solution.sh -s my_solution
+```text
+輸入電路 → [ Solution：優化 ] → 最終 DEF／Verilog → [ Evaluator：評分 ] → report.md
+                   │
+                   └─ Pipeline：Stage 1 → Stage 2 → … → Stage N
 ```
 
-把 `my_solution` 換成你的 solution 名稱，然後在 `solutions/my_solution/run.sh` 實作或呼叫自己的演算法。 同一目錄的 `solution.md` 是演算法概覽的起始文件。每個 solution 是一個資料夾；solver 是裡面負責優化的程式。Solver 接收測資目錄、平台目錄、輸出目錄及 top module，並輸出優化後的 DEF 和 Verilog。若未修改新建的 `run.sh`，電路不會被優化，無法取得正式評測分數。
+各 stage 接手上一階段改完的電路，中間不輸出檔案，整條 pipeline 跑完才輸出一次。
 
-## 2. 執行評測
+| 名詞 | 意思 |
+| --- | --- |
+| `solutions/` | 存放各個優化方案的目錄。 |
+| `solution` | 一個可獨立評測的優化方案。新框架的方案可以包含一個或多個 stage。 |
+| `stage` | 一個優化步驟，例如把關鍵路徑上的合格 cell 換成 SLVT。開發時可使用 [Stage API](STAGE_API.md)。 |
+| `pipeline` | 同一個 solution 內按順序執行的 stages。下一步直接接手上一步改完的電路，最後才輸出。 |
+
+## 啟用指令
+
+在 repo 根目錄執行一次，把 `ispd27` 加到目前 terminal 的 PATH：
 
 ```bash
-# 跑全部六個案例
-solutions/scripts/eval_solution.sh -s my_solution
-
-# 只跑指定案例
-solutions/scripts/eval_solution.sh -s my_solution -c aes aes/scan jpeg
-
-# 只跑 AES，不保留完整評測輸出
-solutions/scripts/eval_solution.sh -s my_solution -c aes --no-keep-out-dir
+export PATH="$PWD/bin:$PATH"
 ```
 
-- `-s <solution_name>`：必填，填 `solutions/` 下的 solution 資料夾名稱。
-- `-c <case> ...`：選填，只跑列出的案例。可用名稱：`aes`、`aes/scan`、`jpeg`、`jpeg/scan`、`nyuzi`、`coralnpu`。
-- `--no-keep-out-dir`：選填。不保留各案例的完整輸出；分數與報表仍會保留。
+指令中的 `<...>` 是要替換的值。輸入時請使用實際名稱、案例或時間戳，不要保留角括號。`[...]` 表示可省略，`...` 表示還可以再填更多值。
+
+## 建立與管理 solution
+
+```text
+ispd27 solution create <solution_name>
+ispd27 solution list
+ispd27 solution show <solution_name>
+```
+
+新方案的第一個優化階段寫在 `solutions/<solution_name>/stages/001.tcl`，演算法概覽寫在同一個方案的 `solution.md`。
+
+### 組合多個 solution
+
+```text
+ispd27 solution create <solution_name> --stages <solution_1> <solution_2> ...
+ispd27 solution show <solution_name>
+```
+
+`--stages` 由左到右執行。上例先跑 `<solution_1>`，再讓 `<solution_2>` 繼續優化同一份電路，最後才輸出 DEF／Verilog。建立時會固定各階段的程式版本；日後修改來源方案不會影響已建立的組合。只有支援 stage 的方案可以組合。
+
+## 評測 solution
+
+```text
+# 評測全部六案
+ispd27 eval <solution_name>
+
+# 只評測指定案例
+ispd27 eval <solution_name> -c <case_name> [<case_name> ...]
+
+# 使用 GPU
+ispd27 eval <solution_name> -c <case_name> --gpu
+```
+
+- `-c <case_name> [<case_name> ...]`：指定案例。可用 `aes`、`aes/scan`、`jpeg`、`jpeg/scan`、`nyuzi`、`coralnpu`。
+- `--gpu`：讓評測中的 solution 可使用 GPU，預設不啟用。
+- `--no-keep-out-dir`：不保留各案完整輸出；仍保留分數與報表。
 
 ### 從既有結果接續優化
 
-```bash
-# 只接續 A_solution 的 JPEG-scan
-solutions/scripts/eval_solution.sh -s B_solution -c jpeg/scan \
-  --from-solution A_solution --from-run 20261211T162935
-
-# 接續 A_solution 這一次跑分的所有案例，不是預設跑六案
-solutions/scripts/eval_solution.sh -s B_solution --from-solution A_solution --from-run 20261211T162935
-```
-
-- `--from-solution` 和 `--from-run` 必須一起給；`--from-run` 只填時間戳。若用 `-c`，一次選來源 run 中的一案。
-- 只執行 B_solution，從 A_solution 已保留且通過驗證的 DEF／Verilog 開始。缺少輸出或檔案驗證不符會報錯，不會改用官方初始電路。
-- B_solution 的輸出仍使用官方情境評測，等價性仍對官方原始設計驗證。報表比較 B_solution、A_solution 和官方參考，分列舊 solver 時間、新增優化時間、累計工具時間、本次評測耗時。
-- 結果放在 B_solution 的 `runs/<時間戳>/`，附案例與來源資訊。接續跑分是內部實驗，不產正式總分、不更新 `best`。預設保留下次接續所需的 out_dir。
-
-## 3. 查看結果
-
-每次跑分會建立 `solutions/<solution_name>/runs/<時間戳>/`。時間戳用台灣時間，精確到秒，例如 `20261210T232430`。
-
-- `run.json`：記錄這次執行的案例和接續來源（如有）。
-- `report.md`：先看這份報表。只跑部分案例時，顯示的是小計，不是六案總分。
-- `data/<case>_score.json`：一般評測的分數明細；接續模式另存 `data/<case>_continuation.json` 的時間和來源紀錄。
-- `data/<case>_summary.csv`：評測器輸出的原始 metrics。
-- `<case>/`：預設保留各案例的完整輸出，例如 `aes/`、`aes_scan/`。加上 `--no-keep-out-dir` 可略過。
-
-有案例失敗時，終端會顯示錯誤，報表仍會列出已取得的分數。
-
-## 4. 查看最高分
-
-- [best/run/report.md](best/run/report.md)：目前分數最高的那一次跑分。
-- [best/solution/](best/solution/)：目錄內以該方案的名稱提供連結，例如 `best/solution/resizer_hold_uncapped/`。
-
-一般評測結束會更新比較；接續模式不參與。`solutions/` 下所有有 `run.sh` 的方案都會自動參與，不需另外登記。同一次跑分須有使用目前評分設定的全部六案有效分數才計入，六案各權重 1。同分保留現任。這是本地比較，不代表可提交競賽。兩份官方參考成績不必重跑。
-
-## 5. 用 LLM 產生 solution.md
-
-讓 LLM 在可讀寫此 repo 的工作區執行。把下方的 `<solution-name>` 換成方案資料夾名稱，再直接貼上。格式規範見 [solution.md 撰寫 Skill](SKILL/write-solver-overview/SKILL.md)。
-
 ```text
-請先讀取 solutions/SKILL/write-solver-overview/SKILL.md，再閱讀 solutions/<solution-name>/run.sh 和它呼叫的演算法程式。根據實際實作，建立或更新 solutions/<solution-name>/solution.md。請使用繁體中文，依序寫「問題描述」「背景知識補充」「High-level 演算法流程圖」，並讓主要方塊可點到圖下的說明。只修改 solution.md，不改程式或跑分。
+ispd27 eval <solution_name> --from-solution <source_solution_name> --from-run <run_timestamp> [-c <case_name>]
 ```
+
+`--from-solution` 與 `--from-run` 必須一起給，後者只填時間戳。省略 `-c` 時會接續來源 run 的所有案例；若指定 `-c`，一次只選一案。來源 run 必須保留通過驗證的輸出。接續評測供實驗比較，不計入 `best`。
+
+## 查看結果
+
+評測結果放在 `solutions/<名稱>/runs/<時間戳>/`。先開 `report.md` 看分數和各案明細；只跑部分案例時顯示小計。[best/run/report.md](best/run/report.md) 顯示目前最高分的完整六案結果。
