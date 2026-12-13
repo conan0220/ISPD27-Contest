@@ -79,8 +79,8 @@ def create(name, sources):
             "<!-- 說明各情境對應的候選操作與主要流程。 -->\n\n"
             "**Stage 順序**："
             + " → ".join(record["name"] for record in records)
-            + "\n\n## 驗證並決定是否保留\n\n"
-            "<!-- 說明評估指標、接受與回滾條件；評測結果留在 report.md。 -->\n",
+            + "\n\n## 解法的接受條件\n\n"
+            "<!-- 依情境說明優化目標、接受門檻及硬性限制；評測結果留在 report.md。 -->\n",
             encoding="utf-8",
         )
         # GNU mv -nT never replaces a destination created by a competing invocation.
