@@ -1,35 +1,22 @@
 # Official Resizer
 
-## 問題描述
+## 定義問題情境
 
-只跟未優化的 Baseline 比，無法知道新方法有沒有優於現成工具。這份方案保存主辦方的 OpenROAD Resizer 結果，作為評估分數、執行時間與平均位移的共同對照。
+只和未優化的 Baseline 比，無法知道自製方法有沒有優於現成工具。這份方案使用主辦方的 OpenROAD Resizer 結果，作為分數、執行時間和平均位移的比較基準。
 
-## 背景知識補充
+Setup 與 hold 處理的是資料到達時間的兩側。以下為電路示意，並非實測結果：
 
-- **OpenROAD Resizer**：修復電氣規則與時序違規的內建工具；例如調整 cell 或插入 buffer。
-- **Reference runtime**：主辦方使用 8 threads 量測的 tool／flow 時間。評分時用它作為其他方案的速度基準。
-- **Buffer 上限**：限制時序修復能加入的 buffer 數。官方 Nyuzi、CoralNPU 參考跑分將比例設為 100%，其餘四案用 OpenROAD 預設值。
+```text
+[Launch FF/Q] ──較慢的資料路徑──> [Capture FF A/D]  setup：資料太晚到
+[Launch FF/Q] ──較快的資料路徑──> [Capture FF B/D]  hold：資料太早到
+```
 
-## High-level 演算法流程圖
+分別看 capture pin 的 setup 與 hold slack；負值表示該檢查有違規。
 
-| 官方參考結果流程 |
-| :---: |
-| 輸入：官方 post-CTS 設計 |
-| ↓ |
-| [① 保護 clock tree，修復設計與時序](#-保護-clock-tree修復設計與時序) |
-| ↓ |
-| [② 合法化並取得 MCMM 指標](#-合法化並取得-mcmm-指標) |
-| ↓ |
-| [③ 用官方結果產生對照報表](#-用官方結果產生對照報表) |
+## 設計對應解法
 
-### ① 保護 clock tree，修復設計與時序
+官方流程保護 clock tree，先估算 placement 寄生並修復電氣規則，再由 Resizer 修 setup 和 hold，最後合法化。Nyuzi、CoralNPU 的 hold buffer 比例上限設為 100%，其餘四案用 OpenROAD 預設值。這份方案只匯入官方結果，不重跑 Resizer。
 
-在保護 clock tree 的前提下，先估算 placement 寄生並修復電氣規則。再由 Resizer 按參考流程修 setup、hold，輸出調整過的設計。
+## 驗證並決定是否保留
 
-### ② 合法化並取得 MCMM 指標
-
-官方流程將放置合法化，再做 global routing 和寄生估算，檢查合法性並取得 MCMM 指標。結果保存在官方 `resizer.csv`，執行時間來自官方 `runtimes.json`。
-
-### ③ 用官方結果產生對照報表
-
-匯入已發布的指標與 runtime，按暫定評分設定重建[六案報表](runs/20261211T133252/report.md)，六案各權重 1。這份目錄只保存參考結果；本地 `run.sh` 不會重跑 Resizer，也不是可提交的 solver。
+主辦方對結果做合法性檢查、global routing 和寄生估算，再取得 MCMM 指標。這份對照採用官方指標及同一套評分設定。匯入參考結果本身不試做候選，因此沒有接受或回滾步驟；此方案不是可提交的 solver。

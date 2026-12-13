@@ -72,9 +72,15 @@ def create(name, sources):
             records.append({"name": label, "file": rel})
         (work / "pipeline.json").write_text(json.dumps({"version": 1, "stages": records}, indent=2) + "\n")
         (work / "solution.md").write_text(
-            "# Solution 概覽\n\n## 問題描述\n\n## 背景知識補充\n\n"
-            "## High-level 演算法流程圖\n\n"
-            + " → ".join(record["name"] for record in records) + "\n",
+            f"# {name}\n\n"
+            "## 定義問題情境\n\n"
+            "<!-- 說明用哪些可量測的電路特徵判斷瓶頸，可附上小電路示意圖。 -->\n\n"
+            "## 設計對應解法\n\n"
+            "<!-- 說明各情境對應的候選操作與主要流程。 -->\n\n"
+            "**Stage 順序**："
+            + " → ".join(record["name"] for record in records)
+            + "\n\n## 驗證並決定是否保留\n\n"
+            "<!-- 說明評估指標、接受與回滾條件；評測結果留在 report.md。 -->\n",
             encoding="utf-8",
         )
         # GNU mv -nT never replaces a destination created by a competing invocation.

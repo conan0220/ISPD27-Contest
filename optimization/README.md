@@ -32,11 +32,24 @@ optimization/
 
 ## 開發一個 solution
 
-1. **定義問題情境**：用可量測的條件描述瓶頸。例如某顆 cell 的 input slew 慢，但 output load 小。用電路特徵定義情境，不把特定測資名稱當判斷條件。
+1. **定義問題情境**：用可量測的條件描述瓶頸。例如用小電路圖標出上游 driver、input slew 偏慢的 pin，以及輕載的輸出 net。用電路特徵定義情境，不把特定測資名稱當判斷條件。
 2. **設計對應解法**：依瓶頸提出候選操作。例如上述情境先試改善上游 driver，而不是直接放大目前的 cell。一個 solution 可以搭配多種情境與解法。
-3. **驗證並決定是否保留**：試做後，用 MCMM 時序、功耗等指標估算淨分數，並確認改動合法。合法且預估淨分數改善才保留，否則回滾。最後用 `ispd27 eval` 驗證整個 solution 的正式評測結果。
+3. **驗證並決定是否保留**：試做後，用 MCMM 時序、功耗等指標估算淨分數，並確認改動合法。合法且預估淨分數改善才保留，否則回滾。
 
 情境決定試什麼，接受準則決定試完留不留。
+
+### 產生或更新 solution.md
+
+將下方 prompt 貼給可讀取這個 repo 的 AI 工具，並把 `<solution_name>` 換成實際的方案名稱。格式詳見 [solution.md 寫作 Skill](SKILL/write-solution-overview/SKILL.md)。
+
+```text
+請先讀 optimization/SKILL/write-solution-overview/SKILL.md，
+再檢查 optimization/solutions/<solution_name>/ 的實作。
+依實際行為，以繁體中文建立或更新該方案的 solution.md，
+依序寫「定義問題情境」「設計對應解法」「驗證並決定是否保留」。
+在「定義問題情境」用小電路示意圖輔助說明。評測結果只留在 report.md。
+只修改該份 solution.md，不改程式也不重跑評測。
+```
 
 ## 啟用指令
 
@@ -68,6 +81,8 @@ ispd27 solution show <solution_name>
 `--stages` 由左到右執行。上例先跑 `<solution_1>`，再讓 `<solution_2>` 繼續優化同一份電路，最後才輸出 DEF／Verilog。建立時會固定各階段的程式版本；日後修改來源方案不會影響已建立的組合。只有支援 stage 的方案可以組合。
 
 ## 評測 solution
+
+Pipeline 開發完成後，再用 `ispd27 eval` 對整個 solution 跑正式評測，查看最終分數與各項指標。
 
 ```text
 # 評測全部六案
