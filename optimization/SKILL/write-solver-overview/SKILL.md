@@ -5,7 +5,7 @@ description: 撰寫或更新 ISPD27 專案中單一 solution 的 solution.md，�
 
 # 撰寫 solution.md
 
-輸出位置：`solutions/<solution-name>/solution.md`。以繁體中文撰寫，保留必要的英文術語。讀者應能在一分鐘內說出這個方案為什麼存在，以及輸入經過哪些判斷或修改才變成輸出。
+輸出位置：`optimization/solutions/<solution-name>/solution.md`。以繁體中文撰寫，保留必要的英文術語。讀者應能在一分鐘內說出這個方案為什麼存在，以及輸入經過哪些判斷或修改才變成輸出。
 
 ## 產生流程
 

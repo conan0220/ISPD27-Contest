@@ -12,8 +12,9 @@ export HOME="$work/home" TMPDIR="$work/tmp" PYTHONDONTWRITEBYTECODE=1
 mkdir -p "$HOME" "$TMPDIR" "$work/repo/solutions" "$work/runs"
 # Do not preserve ownership/permissions from the host mount into the container.
 cp -RP /source/benchmarks /source/platform /source/evaluator "$work/repo/"
+# Keep the legacy layout in scratch for standalone solvers with repo-relative resources.
 # Stage only the solver's source, not previous or currently mounted results.
-solver_src="/source/solutions/$solution"
+solver_src="/source/optimization/solutions/$solution"
 solver_dst="$work/repo/solutions/$solution"
 mkdir -- "$solver_dst"
 (
@@ -30,11 +31,11 @@ export PATH="/opt/oss-cad-suite/bin:/install/OpenROAD/bin:$PATH"
 export OPENROAD_EXE=/install/OpenROAD/bin/openroad YOSYS_EXE=/opt/oss-cad-suite/bin/yosys
 set -u
 failed=0
-chain=/source/solutions/scripts/internal/chain_run.py
-chain_exec=/source/solutions/scripts/internal/run_continued_solver.sh
+chain=/source/optimization/scripts/internal/chain_run.py
+chain_exec=/source/optimization/scripts/internal/run_continued_solver.sh
 previous=
 if [[ -n "${FROM_RUN:-}" ]]; then
-    previous="/source/solutions/$FROM_SOLUTION/runs/$FROM_RUN"
+    previous="/source/optimization/solutions/$FROM_SOLUTION/runs/$FROM_RUN"
 fi
 for bench in "$@"; do
     name=$(printf '%s' "$bench" | tr / _)
@@ -78,7 +79,7 @@ for bench in "$@"; do
                         --candidate "$out/evaluation/summary.csv" --reference "$ref/resizer.csv" \
                         --runtimes "$out/evaluation/runtimes.json" --output "$out/evaluation/score.json" >> "$log" 2>&1; then
                     stage=export
-                    if python3 /source/solutions/scripts/internal/raw_metrics.py \
+                    if python3 /source/optimization/scripts/internal/raw_metrics.py \
                             "$out/evaluation/score.json" "$export_data/.$name.json.tmp" \
                             "$ref/baseline.csv" "$out/evaluation/summary.csv" "$ref/resizer.csv" >> "$log" 2>&1 &&
                             cp -- "$out/evaluation/summary.csv" "$export_data/.$name.csv.tmp" &&

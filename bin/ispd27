@@ -11,7 +11,7 @@ Run 'ispd27 eval --help' for the existing evaluator options.
 EOF
 }
 root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)
-scripts="$root/solutions/scripts"
+scripts="$root/optimization/scripts"
 case "${1:-}" in
     -h|--help|'') usage ;;
     solution)

@@ -12,7 +12,9 @@ class BestTests(unittest.TestCase):
     def setUp(self):
         tmp = TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
-        self.root = Path(tmp.name)
+        self.workspace = Path(tmp.name)
+        self.root = self.workspace / "solutions"
+        self.root.mkdir()
         for name in ("baseline", "official_resizer"):
             shutil.copytree(SOLUTIONS / name / "runs", self.root / name / "runs")
             (self.root / name / "run.sh").touch()
@@ -40,23 +42,23 @@ class BestTests(unittest.TestCase):
         self.assertIn("/official_resizer/", update(self.root)[1])
         winner = self.experiment("complete", 1, name="brand_new_solution")
         update(self.root)
-        self.assertEqual((self.root / "best/run").resolve(), winner)
-        named_links = self.root / "best/solution"
+        self.assertEqual((self.workspace / "best/run").resolve(), winner)
+        named_links = self.workspace / "best/solution"
         self.assertFalse(named_links.is_symlink())
         self.assertEqual([p.name for p in named_links.iterdir()], ["brand_new_solution"])
         self.assertEqual((named_links / "brand_new_solution").resolve(), winner.parent.parent)
-        self.assertTrue((self.root / "best/run/report.md").is_file())
+        self.assertTrue((self.workspace / "best/run/report.md").is_file())
 
     def test_removes_stale_link_when_an_old_solution_is_removed(self):
         winner = self.experiment("full", 1, name="new_name")
         update(self.root)
         shutil.rmtree(winner.parent.parent)
         self.assertIn("/official_resizer/", update(self.root)[1])
-        self.assertEqual([p.name for p in (self.root / "best/solution").iterdir()],
+        self.assertEqual([p.name for p in (self.workspace / "best/solution").iterdir()],
                          ["official_resizer"])
 
     def test_migrates_existing_alias_and_keeps_runs(self):
-        best = self.root / "best"
+        best = self.workspace / "best"
         best.mkdir()
         (best / "solution").symlink_to("run/../..")
         (best / "run").symlink_to(f"../official_resizer/runs/{self.reference.name}")
@@ -71,7 +73,7 @@ class BestTests(unittest.TestCase):
         update(self.root)
         self.experiment("a", 1)
         update(self.root)
-        self.assertEqual((self.root / "best/run").resolve(), winner)
+        self.assertEqual((self.workspace / "best/run").resolve(), winner)
 
     def test_bad_reference_provenance_and_config_are_excluded(self):
         path = self.reference / "data/aes_score.json"

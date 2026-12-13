@@ -9,9 +9,9 @@ import subprocess
 import tempfile
 import sys
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[2] / "solutions"
 RUNTIME = Path(__file__).with_name("stage_runtime")
-EQUIVALENTS = ROOT.parent / "evaluator/third_party/displacement/asap7_equivalent_cell_list.csv"
+EQUIVALENTS = ROOT.parents[1] / "evaluator/third_party/displacement/asap7_equivalent_cell_list.csv"
 RESERVED = {"best", "scripts", "SKILL", "solution_template"}
 
 
@@ -66,7 +66,7 @@ def create(name, sources):
             rel = f"stages/{i:03}.tcl"
             content = origin.read_bytes() if origin else (
                 "# Implement your optimization here; the design is already loaded.\n"
-                "# See solutions/STAGE_API.md for shared stage functions.\n"
+                "# See optimization/STAGE_API.md for shared stage functions.\n"
             ).encode()
             (work / rel).write_bytes(content)
             records.append({"name": label, "file": rel})

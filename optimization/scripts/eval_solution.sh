@@ -40,7 +40,7 @@ done
 [[ "$solution" =~ ^[A-Za-z0-9][A-Za-z0-9_.-]*$ && "$solution" != solution_template ]] || { usage >&2; exit 2; }
 here=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
 root=$(cd "$here/../.." && pwd -P)
-solver="$root/solutions/$solution"
+solver="$root/optimization/solutions/$solution"
 [[ -d "$solver" && ! -L "$solver" && -f "$solver/run.sh" && ! -L "$solver/run.sh" ]] || die "Missing solution entry: $solver/run.sh"
 image=${ISPD27_IMAGE:-udxs/ispd27:v2}
 threads=${NUM_THREADS:-8}
@@ -50,7 +50,7 @@ if [[ -n "$from_solution" || -n "$from_run" ]]; then
     [[ "$from_solution" =~ ^[A-Za-z0-9][A-Za-z0-9_.-]*$ && "$from_run" =~ ^[0-9]{8}T[0-9]{6}$ ]] ||
         die 'Use --from-solution <name> and --from-run <YYYYMMDDTHHMMSS> together.'
     (( ${#cases[@]} <= 1 )) || die 'Select one source case with -c, or omit -c to reuse all source cases.'
-    original="$root/solutions/$from_solution"
+    original="$root/optimization/solutions/$from_solution"
     previous="$original/runs/$from_run"
     [[ -d "$previous" && ! -L "$previous" && ! -L "$original/runs" && ! -L "$original" ]] ||
         die "Missing source run: $from_solution/$from_run"
@@ -80,7 +80,7 @@ docker run --rm --pull=never --network=none "${gpu_args[@]}" --user "$(id -u):$(
     --mount "type=bind,src=$result,dst=/export" \
     -e "NUM_THREADS=$threads" -e "KEEP_RUN_ARTIFACT=$keep" \
     -e "FROM_SOLUTION=$from_solution" -e "FROM_RUN=$from_run" --entrypoint /bin/bash "$image_id" \
-    /source/solutions/scripts/internal/run_cases.sh "$solution" "${cases[@]}" || docker_rc=$?
+    /source/optimization/scripts/internal/run_cases.sh "$solution" "${cases[@]}" || docker_rc=$?
 report_rc=0
 report="$result/report.md"
 if [[ -n "$from_run" ]]; then

@@ -15,7 +15,7 @@ from score_json2md import CASES, REFERENCES, score_directory, unpack, verify_ref
 OFFICIAL = frozenset(("baseline", "official_resizer"))
 RESERVED = frozenset(("best", "scripts", "solution_template"))
 SOLUTION_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]*")
-SOLUTIONS = Path(__file__).resolve().parents[2]
+SOLUTIONS = Path(__file__).resolve().parents[2] / "solutions"
 
 
 def total_for(run, solution, policy_hash):
@@ -66,7 +66,7 @@ def solution_directories(solutions):
 
 
 def update(solutions=SOLUTIONS):
-    best = solutions / "best"
+    best = solutions.parent / "best"
     if best.is_symlink():
         raise ValueError("best must be a directory, not a symlink")
     best.mkdir(exist_ok=True)
@@ -88,10 +88,12 @@ def update(solutions=SOLUTIONS):
         managed_links = []
         for path in solution_link.iterdir():
             if (SOLUTION_NAME.fullmatch(path.name) is None or path.name in RESERVED
-                    or not path.is_symlink() or os.readlink(path) != f"../../{path.name}"):
+                    or not path.is_symlink() or os.readlink(path) not in (f"../../{path.name}", f"../../solutions/{path.name}")):
                 raise ValueError(f"Unexpected entry: {path}")
             managed_links.append(path)
         incumbent = os.readlink(pointer) if pointer.is_symlink() else None
+        if incumbent and re.fullmatch(r"[.][.]/[^/]+/runs/[^/]+", incumbent):
+            incumbent = "../solutions/" + incumbent.removeprefix("../")
         candidates = []
         for solution in solution_directories(solutions):
             name = solution.name
@@ -101,7 +103,7 @@ def update(solutions=SOLUTIONS):
             for run in sorted(runs.iterdir()):
                 value = total_for(run, name, policy_hash)
                 if value is not None:
-                    candidates.append((value, f"../{name}/runs/{run.name}"))
+                    candidates.append((value, f"../solutions/{name}/runs/{run.name}"))
         if not candidates:
             if pointer.is_symlink():
                 pointer.unlink()
@@ -110,8 +112,8 @@ def update(solutions=SOLUTIONS):
             return None
         # Exact ties retain the current winner; otherwise use path order.
         score, target = min(candidates, key=lambda x: (-x[0], x[1] != incumbent, x[1]))
-        winner = Path(target).parts[1]
-        set_link(solution_link / winner, f"../../{winner}")
+        winner = Path(target).parts[2]
+        set_link(solution_link / winner, f"../../solutions/{winner}")
         set_link(pointer, target)
         for stale in managed_links:
             if stale.name != winner:

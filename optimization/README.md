@@ -12,9 +12,20 @@
 
 各 stage 接手上一階段改完的電路，中間不輸出檔案，整條 pipeline 跑完才輸出一次。
 
+```text
+optimization/
+├── README.md          # ispd27 使用指南
+├── STAGE_API.md       # 共用函式參考
+├── SKILL/             # 方案文件撰寫指南
+├── scripts/           # 建立、執行與評測方案
+├── solutions/         # 只放各個優化方案
+│   └── <solution_name>/
+└── best/              # 最佳方案與報表索引
+```
+
 | 名詞 | 意思 |
 | --- | --- |
-| `solutions/` | 存放各個優化方案的目錄。 |
+| `optimization/solutions/` | 存放各個優化方案的目錄。 |
 | `solution` | 一個可獨立評測的優化方案。新框架的方案可以包含一個或多個 stage。 |
 | `stage` | 一個優化步驟，例如把關鍵路徑上的合格 cell 換成 SLVT。開發時可使用 [Stage API](STAGE_API.md)。 |
 | `pipeline` | 同一個 solution 內按順序執行的 stages。下一步直接接手上一步改完的電路，最後才輸出。 |
@@ -37,7 +48,7 @@ ispd27 solution list
 ispd27 solution show <solution_name>
 ```
 
-新方案的第一個優化階段寫在 `solutions/<solution_name>/stages/001.tcl`，演算法概覽寫在同一個方案的 `solution.md`。
+新方案的第一個優化階段寫在 `optimization/solutions/<solution_name>/stages/001.tcl`，演算法概覽寫在同一個方案的 `solution.md`。
 
 ### 組合多個 solution
 
@@ -75,4 +86,4 @@ ispd27 eval <solution_name> --from-solution <source_solution_name> --from-run <r
 
 ## 查看結果
 
-評測結果放在 `solutions/<名稱>/runs/<時間戳>/`。先開 `report.md` 看分數和各案明細；只跑部分案例時顯示小計。[best/run/report.md](best/run/report.md) 顯示目前最高分的完整六案結果。
+評測結果放在 `optimization/solutions/<solution_name>/runs/<run_timestamp>/`。先開 `report.md` 看分數和各案明細；只跑部分案例時顯示小計。[best/run/report.md](best/run/report.md) 顯示目前最高分的完整六案結果。
