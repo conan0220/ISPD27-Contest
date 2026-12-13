@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "stages": [
+    {
+      "name": "setup_balance",
+      "file": "stages/001.tcl"
+    },
+    {
+      "name": "hold_depth",
+      "file": "stages/002.tcl"
+    },
+    {
+      "name": "hold_inputs",
+      "file": "stages/003.tcl"
+    },
+    {
+      "name": "hold_spill",
+      "file": "stages/004.tcl"
+    },
+    {
+      "name": "hold_release",
+      "file": "stages/005.tcl"
+    },
+    {
+      "name": "hold_split",
+      "file": "stages/006.tcl"
+    },
+    {
+      "name": "hold_reach",
+      "file": "stages/007.tcl"
+    },
+    {
+      "name": "hold_latch",
+      "file": "stages/008.tcl"
+    }
+  ]
+}

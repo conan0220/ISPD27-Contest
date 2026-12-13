@@ -1,0 +1,4 @@
+design,scenario,corner,resizer,setup_wns_ns,setup_tns_ns,setup_violating_endpoints,hold_wns_ns,hold_tns_ns,hold_violating_endpoints,slew_violation_sum_ps,slew_violation_sum_ps_count,cap_violation_sum_ff,cap_violation_sum_ff_count,fanout_violation_sum,fanout_violation_sum_count,global_routing_overflow,max_global_routing_overflow,runtime_s,average_displacement_um,matched_logic_cells,moved_logic_cells,max_displacement_um,dynamic_power_w,leakage_power_w,area_um2
+jpeg,jpeg_p55_h35,BC,0,-0.2848453706518614,-147.08216214894077,981,-0.003633579562875703,-0.013106696336220637,6,0,0,0,0,0,0,0.0,0.0,67.83,0.0,51135,0,0.0,0.2137,0.0001,6473.60748
+jpeg,jpeg_p55_h35,TC,0,-0.39073228142592537,-192.36041814121776,976,0.0,0.0,0,0,0,0,0,0,0,0.0,0.0,67.83,0.0,51135,0,0.0,0.1615,0.000155,6473.60748
+jpeg,jpeg_p55_h35,WC,0,-0.5989548880821461,-314.37647988349596,1007,0.0,0.0,0,1133.17503214,27,0,0,0,0,0.0,0.0,67.83,0.0,51135,0,0.0,0.1345,0.000965,6473.60748

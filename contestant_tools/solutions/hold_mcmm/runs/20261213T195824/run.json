@@ -1,0 +1,14 @@
+{
+  "mode": "standalone",
+  "solution": "hold_mcmm",
+  "run": "20261213T195824",
+  "cases": [
+    "coralnpu",
+    "nyuzi",
+    "aes/scan",
+    "jpeg/scan",
+    "aes",
+    "jpeg"
+  ],
+  "source": null
+}

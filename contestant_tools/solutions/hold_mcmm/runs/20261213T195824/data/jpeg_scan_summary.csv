@@ -1,0 +1,7 @@
+design,scenario,corner,resizer,setup_wns_ns,setup_tns_ns,setup_violating_endpoints,hold_wns_ns,hold_tns_ns,hold_violating_endpoints,slew_violation_sum_ps,slew_violation_sum_ps_count,cap_violation_sum_ff,cap_violation_sum_ff_count,fanout_violation_sum,fanout_violation_sum_count,global_routing_overflow,max_global_routing_overflow,runtime_s,average_displacement_um,matched_logic_cells,moved_logic_cells,max_displacement_um,dynamic_power_w,leakage_power_w,area_um2
+jpeg/scan,jpeg_p55_h35_scan,BC,0,-0.27106877961769293,-153.01270711665973,1001,-0.0010875050903292203,-0.0010875050903292203,1,0,0,0,0,3.0,3,0.0,0.0,127.72399999999999,0.0,51276,0,0.0,0.32299999999999995,0.000111,7102.967760001
+jpeg/scan,jpeg_p55_h35_scan,BC_test,0,0.0,0.0,0,-0.0010984269093776116,-0.004136233039283246,13,0,0,0,0,3.0,3,0.0,0.0,127.72399999999999,0.0,51276,0,0.0,0.32299999999999995,0.000111,7102.967760001
+jpeg/scan,jpeg_p55_h35_scan,TC,0,-0.36630676416390884,-200.3617688663105,989,0.0,0.0,0,0,0,0,0,3.0,3,0.0,0.0,127.72399999999999,0.0,51276,0,0.0,0.242,0.000173,7102.967760001
+jpeg/scan,jpeg_p55_h35_scan,TC_test,0,0.0,0.0,0,0.0,0.0,0,0,0,0,0,3.0,3,0.0,0.0,127.72399999999999,0.0,51276,0,0.0,0.242,0.000173,7102.967760001
+jpeg/scan,jpeg_p55_h35_scan,WC,0,-0.580457795261863,-325.1043109942871,1015,0.0,0.0,0,1108.345141411,27,0,0,3.0,3,0.0,0.0,127.72399999999999,0.0,51276,0,0.0,0.20400000000000001,0.0011,7102.967760001
+jpeg/scan,jpeg_p55_h35_scan,WC_test,0,0.0,0.0,0,0.0,0.0,0,1108.345141411,27,0,0,3.0,3,0.0,0.0,127.72399999999999,0.0,51276,0,0.0,0.20400000000000001,0.0011,7102.967760001

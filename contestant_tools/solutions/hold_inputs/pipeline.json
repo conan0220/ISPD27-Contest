@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "stages": [
+    {
+      "name": "hold_inputs",
+      "file": "stages/001.tcl"
+    }
+  ]
+}
