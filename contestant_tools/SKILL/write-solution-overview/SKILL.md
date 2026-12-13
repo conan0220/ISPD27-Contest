@@ -1,23 +1,26 @@
 ---
 name: write-solution-overview
-description: 依 contestant_tools/README.md 的三步開發流程撰寫或更新單一 ISPD27 solution 的 solution.md。說明問題情境、對應解法與接受條件；不改演算法或產生跑分。
+description: 依 contestant_tools/README.md 的 Solution 開發流程，根據實作撰寫或更新單一 ISPD27 solution 的 solution.md。區分方案層級的情境與解法，以及 Greedy stage 內的候選決策；不改程式或跑分。
 ---
 
 # 撰寫 solution.md
 
-先讀 [README 的開發流程](../../README.md#開發一個-solution)。在 `contestant_tools/solutions/<solution_name>/solution.md` 用繁體中文說明這份方案解決的一個或多個情境。以實際程式為準。
+先讀 [README 的 Solution 開發流程](../../README.md#solution-開發流程)。在 `contestant_tools/solutions/<solution_name>/solution.md` 用繁體中文說明這份方案解決的一個或多個電路情境。以實際程式為準，不把 README 的五步開發閉環照抄為演算法流程。
 
 ## 寫作前先核對
 
-1. 讀方案的入口、`pipeline.json`（如有）、各 stage 的優化程式及現有 `solution.md`。
-2. 找出實際用來選目標、產生候選、接受或回滾的條件。分清楚哪些是方案本身的決策，哪些是 evaluator 的檢查。
-3. `solution.md` 說明設計及決策規則，不收錄成績、實測數值或改善率；這些留在 `report.md`。
+1. 讀方案入口、`pipeline.json`（如有）、各 stage 的程式與現有 `solution.md`。
+2. 先確認方案內有哪些 stage、執行順序及電路如何交接，再看各 stage 實際採用的操作與限制。分清楚哪些是方案的決策，哪些是 evaluator 的檢查。
+3. `solution.md` 說明設計及決策規則，不收錄分數、實測結果或改善率；這些留在 `report.md`。
 
 ## 固定章節
 
-1. **定義問題情境**：寫清楚瓶頸、用什麼可量測的條件辨識，以及方案處理哪些情境。不用特定測資名稱充當判斷規則。有電路瓶頸時，用小電路圖標出訊號方向、關鍵 pin 或 net，並用一句話說明該量測什麼。若是純對照組，說明比較目的即可。
-2. **設計對應解法**：對應每個情境說明先試什麼、為什麼。可在本節放 high-level 流程圖，從輸入畫到產生候選或輸出；必要背景就放在使用該概念的地方。主要方塊用 Markdown 連結跳到下方步驟，例如 `[挑選候選](#step-1)` 對應 `### Step 1`，不使用手寫 HTML anchor。
-3. **解法的接受條件**：把每個情境的優化目標對應到實際的接受規則。說明量測指標、改善方向、比較基準、門檻與硬性限制；如果使用多指標公式，說明各項正規化方法與權重來源。可以參考比賽權重，但不要把方案內部的接受規則寫成正式評分，也不要補寫程式沒有的檢查、回滾或停止條件。對於 baseline 或官方參考方案，說明是否有逐步接受判斷。
+1. **定義問題情境**：說明要改善的瓶頸、辨識條件與適用範圍。不用特定測資名稱充當判斷規則。有具體電路瓶頸時，用小電路圖標出訊號方向、關鍵 pin 或 net，並說明該量測什麼。若是純對照組，說明比較目的即可。
+2. **設計對應解法**：說明各情境對應的操作與實際採用的做法。多 stage 方案先交代 pipeline 順序及交接，再分別說明各 stage。必要時可用 high-level 流程圖；若要讓讀者跳到步驟說明，可用 Markdown 連結，例如 `[挑選候選](#step-1)` 對應 `### Step 1`。
+
+### Greedy stage 的說明
+
+只有實作了 Greedy 候選迴圈，才在對應的 stage 下寫「解法的接受條件」，不將它列為通用章節。交代候選從哪裡來、用哪些指標與門檻判斷、何時套用或回滾，以及停止條件。若有加權公式，寫明比較基準、正規化與權重來源；不要把內部判斷當成正式評分，也不要補寫程式沒有的行為。不是 Greedy 的 stage，直接描述它實際的選擇規則與限制。
 
 ### 問題情境的小電路圖
 
@@ -33,9 +36,9 @@ description: 依 contestant_tools/README.md 的三步開發流程撰寫或更新
                       └──> [FF2/D：setup slack < 0]
 ```
 
-A 看 U1/A 的 input slew 和 U1/Y 的 output load；B 看同一 net 是否出現在多個違規 endpoint 的路徑上。只選與方案實作相符的情境，解法放在下一節。
+A 看 U1/A 的 input slew 和 U1/Y 的 output load；B 看同一 net 是否出現在多個違規 endpoint 的路徑上。只選與實作相符的情境。
 
-輸出格式：
+## 輸出格式
 
 ```markdown
 # <Solution 名稱>
@@ -44,10 +47,10 @@ A 看 U1/A 的 input slew 和 U1/Y 的 output load；B 看同一 net 是否出�
 <瓶頸、可量測的辨識條件，以及適用的小電路圖>
 
 ## 設計對應解法
-<各情境對應的操作與流程>
+<情境對應的操作、stage 與 pipeline 順序>
 
-## 解法的接受條件
-<情境目標、判斷指標與門檻、硬性限制，以及實際的保留或回滾行為>
+### <Greedy stage 名稱（有才寫）>
+<候選產生、解法的接受條件、套用或回滾、停止條件>
 ```
 
-交付前確認章節名稱與順序一致，文中每個流程連結有對應的標題，示意圖不混入任何實測結果。
+交付前確認兩個層次沒有混在一起，流程連結有對應標題，文件不含正式評測結果。只修改指定的 `solution.md`，不改程式、不重跑評測。

@@ -30,61 +30,7 @@ contestant_tools/
 | `stage` | 一個優化步驟，例如把關鍵路徑上的合格 cell 換成 SLVT。開發時可使用 [Stage API](STAGE_API.md)。 |
 | `pipeline` | 同一個 solution 內按順序執行的 stages。下一步直接接手上一步改完的電路，最後才輸出。 |
 
-## 開發一個 solution
-
-1. **定義問題情境**：用可量測的條件描述瓶頸。例如用小電路圖標出上游 driver、input slew 偏慢的 pin，以及輕載的輸出 net。用電路特徵定義情境，不把特定測資名稱當判斷條件。
-2. **設計對應解法**：依瓶頸提出候選操作。例如上述情境先試改善上游 driver，而不是直接放大目前的 cell。一個 solution 可以搭配多種情境與解法。
-3. **解法的接受條件**：根據問題情境的優化目標，定義試做後要量測的指標、比較門檻，以及不可違反的限制。達到接受條件才保留改動；若已套用但不符合，就回滾。不必把正式評測分數當作每次操作的目標。
-
-情境決定試什麼，接受條件決定試完留不留。
-
-### 如何找出問題情境
-
-1. **決定這輪要改善什麼**：從當前電路的 `report.md` 找出主要扣分的 case、mode／corner 與 metric。扣分收斂後，不必只看負分：比較繼續改善 Timing 的收益，以及利用既有 slack 降低 Power 的機會。
-2. **找共同的電路特徵**：在同一個 mode／corner 看 STA 或功耗明細。修 Timing 時，比對一批端點的最差路徑，找共用的 cell／net、慢 slew 或重負載；降 Power 時，從高 leakage 的 cell 找候選，並確認它是否也在 setup／hold 的關鍵路徑上。
-3. **用小實驗驗證成因**：只改一顆 cell、一條 net 或一小組候選，重算目標指標與時序、功耗等限制。確認是這個改動帶來收益，而不只是看到兩個特徵同時出現。
-4. **整理成可重用的規則**：把確認的情境寫成可量測的辨識條件，不綁定特定測資或元件名稱。保留改動後，回到第 1 步，用更新後的電路重排優先順序。
-
-### 範例：共用 cell 的 Vt swap
-
-以下是虛構的小電路與示意數字，不是評測結果。
-
-**1. 定義問題情境**
-
-```text
-                               ┌──> [FF1/D：setup slack −90 ps]
-[FF0/Q] ──> [U1：一般 Vt] ─────┤
-                               └──> [FF2/D：setup slack −60 ps]
-```
-
-在這個示意 scenario 中，兩個違規端點的最差 setup 路徑都經過同一顆組合邏輯 cell U1，且是唯二的 setup 違規端點，因此 Setup TNS 為 −150 ps。目標是利用共用的 U1 同時改善兩條路徑，但不要付出過多的 Leakage Power。
-
-**2. 設計對應解法**
-
-只試把 U1 換成同功能、同 footprint 的低 Vt 版本，不改連線或 clock tree。換完重新量測兩個端點的 setup slack、電路的 leakage，並檢查各 mode／corner 的 hold，因為資料變快也可能造成 hold 違規。
-
-**3. 解法的接受條件**
-
-示意：換完 FF1/D 變成 −60 ps，FF2/D 變成 −30 ps，Setup TNS 從 −150 ps 改善到 −90 ps。若電路總 leakage 從 10 µW 升到 11 µW，以改動前的數值正規化：
-
-- TNS 改善比例：`(150 − 90) / 150 = 40%`。
-- Leakage 增加比例：`(11 − 10) / 10 = 10%`。
-- 若示意權重為 0.7 和 0.3，淨收益為 `0.7 × 0.40 − 0.3 × 0.10 = +0.25`。
-
-本例只有在**淨收益大於零、各 mode／corner 的 hold slack 都不低於 0，且改動合法**時才保留；即使淨收益為正，新增 hold 違規也會回滾。權重可依目標設定或參考比賽方公布的權重；這裡的 +0.25 只是內部判斷值。
-
-### 產生或更新 solution.md
-
-將下方 prompt 貼給可讀取這個 repo 的 AI 工具，並把 `<solution_name>` 換成實際的方案名稱。格式詳見 [solution.md 寫作 Skill](SKILL/write-solution-overview/SKILL.md)。
-
-```text
-請先讀 contestant_tools/SKILL/write-solution-overview/SKILL.md，
-再檢查 contestant_tools/solutions/<solution_name>/ 的實作。
-依實際行為，以繁體中文建立或更新該方案的 solution.md，
-依序寫「定義問題情境」「設計對應解法」「解法的接受條件」，說明實際目標、判斷指標與限制，不預設以競賽分數為目標。
-在「定義問題情境」用小電路示意圖輔助說明。評測結果只留在 report.md。
-只修改該份 solution.md，不改程式也不重跑評測。
-```
+第一次使用，先啟用 `ispd27` 並跑一個既有方案，拿到的 `report.md` 就是後續開發的起點。
 
 ## 啟用指令
 
@@ -96,7 +42,80 @@ export PATH="$PWD/bin:$PATH"
 
 指令中的 `<...>` 是要替換的值。輸入時請使用實際名稱、案例或時間戳，不要保留角括號。`[...]` 表示可省略，`...` 表示還可以再填更多值。
 
+第一次使用，可先用 `ispd27 solution list` 找一個既有方案，再[評測一個小案例](#評測-solution)。拿到報表後，回到下方的開發流程找瓶頸。
+
+## Solution 開發流程
+
+從現有電路的評測結果找瓶頸，選一個具體情境來改善，再用新一輪評測決定下一步。
+
+```mermaid
+flowchart TD
+    A["分析電路優化結果的瓶頸<br/>Hold、Setup、Power 等"]
+    B["修改或建立 solution"]
+    C["定義具體的 Bottleneck 情境"]
+    D["提出解法"]
+    E["評測 solution"]
+    A --> B --> C --> D --> E
+    E -->|"用評測結果找下一個瓶頸"| A
+```
+
+### 1. 分析電路瓶頸
+
+先用[當前電路的 `report.md`](#查看結果) 決定這輪要改善的 case、mode／corner 與指標。優先看主要扣分項；扣分收斂後，也比較繼續改善 Timing 的收益，以及利用既有 slack 降低 Power 的機會。
+
+### 2. 修改或建立 solution
+
+選定要改善的指標後，[修改既有方案或建立新方案](#建立與管理-solution)。若想先單獨驗證新做法，可以把它寫成獨立 stage，確認有效後再組入 pipeline。
+
+### 3. 定義具體的 Bottleneck 情境
+
+1. **找共同的電路特徵**：在同一個 mode／corner 看 STA 或功耗明細。修 Timing 時，比對一批端點的最差路徑，找共用的 cell／net、慢 slew 或重負載；降 Power 時，找高 leakage 的 cell，並確認它是否也在 setup／hold 關鍵路徑上。
+2. **用小實驗驗證成因**：只改一顆 cell、一條 net 或一小組候選，重算目標指標與限制。例如先改善慢 input slew 的上游 driver，再檢查瓶頸是否真的緩解。
+3. **整理成可重用的條件**：用可量測的電路特徵辨識情境，不綁定測資或元件名稱。可用小電路圖標出關鍵 cell、net 與受影響的端點。
+
+### 4. 提出解法
+
+依據具體瓶頸，選擇可行的操作與搜尋方式。例如，用 Greedy 逐步保留有收益的改動，或用其他 Heuristic 根據電路特徵排序、縮小搜尋範圍。兩者可以搭配；一個 solution 也可以包含多種情境與解法。不同做法見下方「解法種類」。
+
+### 5. 評測 solution 並回到瓶頸分析
+
+Pipeline 開發完成後，用 [`ispd27 eval`](#評測-solution) 做正式評測。用新的 `report.md` 比對改動前後，再回到第 1 步，找下一個值得處理的瓶頸。
+
+### 解法種類
+
+#### Greedy Solution
+
+先定義要量測的指標、改善門檻、不可違反的限制，以及停止條件。候選解符合接受條件才套用；若已試做但不符合，就回滾。接受條件由問題情境決定，不必以正式評測分數為目標。
+
+```mermaid
+flowchart TD
+    A["產生候選解"]
+    B{"候選解符合接受條件？"}
+    C["Apply 候選解"]
+    D{"滿足迴圈停止條件？"}
+    E["結束，輸出目前電路"]
+
+    A --> B
+    B -->|"是"| C
+    C --> D
+    B -->|"否：不套用；若已試做則回滾"| D
+    D -->|"否：用目前電路產生下一個候選解"| A
+    D -->|"是"| E
+```
+
+**範例：共用 cell 的 Vt swap**
+
+兩條 setup 違規路徑共用 U1。Greedy 先試把 U1 換成同功能的低 Vt cell，再依這三步決定：
+
+1. **量測收益**：假設 Setup TNS 從 −150 ps 改善到 −90 ps（改善 40%），Leakage 從 10 µW 增至 11 µW（增加 10%）。以示意權重計算，淨收益為 `0.7 × 0.40 − 0.3 × 0.10 = +0.25`。
+2. **保留或回滾**：淨收益為正、改動合法且未新增 Hold 違規才保留，否則回滾。
+3. **繼續或停止**：以保留下來的電路繼續試候選；一輪沒有改動可保留時停止。
+
+`+0.25` 是示意的內部判斷值，不是正式評測分數。
+
 ## 建立與管理 solution
+
+有了問題情境和對應解法，就把它寫成可執行的 stage。可以先建一個單 stage 方案，也可以把已驗證的 stages 按順序組合。
 
 ```text
 ispd27 solution create <solution_name>
@@ -117,7 +136,7 @@ ispd27 solution show <solution_name>
 
 ## 評測 solution
 
-Pipeline 開發完成後，再用 `ispd27 eval` 對整個 solution 跑正式評測，查看最終分數與各項指標。
+先用小案例驗證新 stage；整合完成後，再用 `ispd27 eval` 評測整條 pipeline。只跑部分案例時，分數用於單案或同一組案例的比較，不當作六案總分。
 
 ```text
 # 評測全部六案
@@ -134,7 +153,17 @@ ispd27 eval <solution_name> -c <case_name> --gpu
 - `--gpu`：讓評測中的 solution 可使用 GPU，預設不啟用。
 - `--no-keep-out-dir`：不保留各案完整輸出；仍保留分數與報表。
 
+評測結束後，到該次 run 的 `report.md` 確認各案狀態、分數及主要瓶頸。
+
+## 查看結果
+
+評測結果放在 `contestant_tools/solutions/<solution_name>/runs/<run_timestamp>/`。先開 `report.md` 看分數和各案明細；只跑部分案例時顯示小計。[best/run/report.md](best/run/report.md) 顯示目前最高分的完整六案結果。
+
+看完報表，可以回到[開發流程](#solution-開發流程)重新分析瓶頸；如果只想在這一版的輸出上做對照實驗，可直接接續該次 run。
+
 ### 從既有結果接續優化
+
+用來源 solution 的輸出當成下一個 solution 的輸入，不必重跑前一段流程。
 
 ```text
 ispd27 eval <solution_name> --from-solution <source_solution_name> --from-run <run_timestamp> [-c <case_name>]
@@ -142,6 +171,12 @@ ispd27 eval <solution_name> --from-solution <source_solution_name> --from-run <r
 
 `--from-solution` 與 `--from-run` 必須一起給，後者只填時間戳。省略 `-c` 時會接續來源 run 的所有案例；若指定 `-c`，一次只選一案。來源 run 必須保留通過驗證的輸出。接續評測供實驗比較，不計入 `best`。
 
-## 查看結果
+## 產生或更新 solution.md
 
-評測結果放在 `contestant_tools/solutions/<solution_name>/runs/<run_timestamp>/`。先開 `report.md` 看分數和各案明細；只跑部分案例時顯示小計。[best/run/report.md](best/run/report.md) 顯示目前最高分的完整六案結果。
+確認方案的實作後，用 `solution.md` 留下問題情境與解法，讓其他人知道這版改了什麼；分數與實測結果仍留在 `report.md`。
+
+將下方 prompt 貼給可讀取這個 repo 的 AI 工具，並把 `<solution_name>` 換成實際的方案名稱。格式詳見 [solution.md 寫作 Skill](SKILL/write-solution-overview/SKILL.md)。
+
+```text
+請依照 contestant_tools/SKILL/write-solution-overview/SKILL.md，為 <solution_name> 建立或更新 solution.md。
+```
