@@ -1,0 +1,31 @@
+{
+  "id": "openroad_flow_scripts/ethmac",
+  "design": "ethmac",
+  "mode": "functional",
+  "clock_periods_ps": {
+    "BC": {
+      "wb_clk_i": 1000,
+      "mtx_clk_pad_i": 300,
+      "mrx_clk_pad_i": 300,
+      "vclk_wb_clk_i": 1000,
+      "vclk_mtx_clk_pad_i": 300,
+      "vclk_mrx_clk_pad_i": 300
+    },
+    "TC": {
+      "wb_clk_i": 1000,
+      "mtx_clk_pad_i": 300,
+      "mrx_clk_pad_i": 300,
+      "vclk_wb_clk_i": 1000,
+      "vclk_mtx_clk_pad_i": 300,
+      "vclk_mrx_clk_pad_i": 300
+    },
+    "WC": {
+      "wb_clk_i": 1000,
+      "mtx_clk_pad_i": 300,
+      "mrx_clk_pad_i": 300,
+      "vclk_wb_clk_i": 1000,
+      "vclk_mtx_clk_pad_i": 300,
+      "vclk_mrx_clk_pad_i": 300
+    }
+  }
+}

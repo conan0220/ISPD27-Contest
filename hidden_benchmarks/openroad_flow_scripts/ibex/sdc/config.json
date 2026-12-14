@@ -1,0 +1,17 @@
+{
+  "design": "ibex",
+  "mode": "functional",
+  "clock_periods_ps": {
+    "BC": {
+      "core_clock": 900
+    },
+    "TC": {
+      "core_clock": 900
+    },
+    "WC": {
+      "core_clock": 900
+    }
+  },
+  "note": "Same original functional SDC for all corners.",
+  "id": "openroad_flow_scripts/ibex"
+}

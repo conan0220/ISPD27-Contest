@@ -1,0 +1,30 @@
+{
+  "id": "ibex_asap7_external",
+  "design": "ibex",
+  "top_module": "ibex_core",
+  "input_def": "input.def",
+  "input_verilog": "input.v",
+  "mcmm": "mcmm.tcl",
+  "sdc_dir": "sdc",
+  "platform": "../../../platform/asap7",
+  "tech_lef": "lef/asap7_tech_1x_201209.lef",
+  "macro_lefs": [],
+  "macro_libs": [],
+  "units": {
+    "time": "ps",
+    "length": "um",
+    "area": "um^2"
+  },
+  "mode": "functional",
+  "corners": [
+    "BC",
+    "TC",
+    "WC"
+  ],
+  "additional_ocv_derating": false,
+  "clock_periods_ps": {
+    "core_clock": 900
+  },
+  "geometry": "geometry.json",
+  "external_validation": true
+}
