@@ -1,0 +1,20 @@
+{
+  "id": "openroad_flow_scripts/chi_async_bridge",
+  "design": "chi_async_bridge",
+  "mode": "functional",
+  "clock_periods_ps": {
+    "BC": {
+      "clk": 290.0,
+      "noc_clk": 1020.9999
+    },
+    "TC": {
+      "clk": 290.0,
+      "noc_clk": 1020.9999
+    },
+    "WC": {
+      "clk": 290.0,
+      "noc_clk": 1020.9999
+    }
+  },
+  "note": "Resolved ORFS post-CTS functional SDC; original two physical clocks and CDC exceptions, no scan."
+}
